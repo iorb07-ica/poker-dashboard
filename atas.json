@@ -1319,5 +1319,35 @@
       "Magu": "Quatro rebuys. Zero KOs. Perdeu para sequência mais alta, levou trinca de 7 no river e foi eliminado pelo segundo par do Israel. Magulets, isso não é azar, isso é um roteiro de horror em tempo real.",
       "Charles": "Charlito trouxe guloseimas para a mesa — o único momento em que foi verdadeiramente generoso com todos. Três rebuys, zero KOs, sétimo lugar. O show que Israel mencionou foi claramente gastronômico."
     }
+  },
+  "WK48": {
+    "titulo": "Papito Ressuscitado: Do Abismo ao Hat-Trick",
+    "subtitulo": "Uma noite de redenção, sequências quebradas e 27 mil fichas de pura arrogância justificada",
+    "clima": 8,
+    "intro": "Era uma noite de dezembro em que o Plaza Mediterrâneo recebeu oito almas dispostas a se destruir mutuamente, e uma delas — a mais improvável — saiu carregada nos ombros da sorte e do talento. Oscar, o Papito, chegou com um rebuy no bolso e quatro KOs na alma, construindo 27.150 fichas e 27.045 pontos num desempenho que ninguém vai fingir que esperava.\n\nMas o caminho não foi reto. Em algum momento da noite, Papito se viu com apenas 2.500 fichas — um homem morto, basicamente. O grupo já estava mentally redigindo o epitáfio quando ele decidiu que não, que dezembro é mês de milagres, e foi buscar uma recuperação que culminou no hat-trick: três vitórias na temporada, todas costuradas com aquela cara de quem sabe exatamente o que está fazendo mesmo quando não sabe.\n\nMagu teve uma noite que merece um capítulo separado no manual de como não jogar poker. O Magulets acumulou 3 KOs e 1 rebuy, o que soa impressionante até você lembrar que terminou em 8º lugar com 4.800 míseros pontos. Eliminou Israel, Rafa (duas vezes) e Oscar — isso mesmo, eliminou o campeão da noite — e ainda assim foi varrido por Marcus antes de ver o dinheiro de verdade. Um predador que caçou os errados na hora errada.\n\nPedro fez o que Pedro faz: chegou sem rebuy, fez 1 KO, acumulou 18.300 fichas e saiu em segundo com 23.590 pontos, mantendo sua perseguição assustadora a Oscar no ranking mensal. Israel fechou o pódio em terceiro apesar de um rebuy e da eliminação humilhante pelo Magu. Marcus, o eterno eficiente, foi o algoz do próprio Magu e garantiu o quarto lugar sem gastar um rebuy sequer. A disciplina tem um preço, e o preço era 18.345 pontos.",
+    "maoTitulo": "A Sequência que Virou Cinzas: Magu, o 10-7 e Dois Full Houses na Cara",
+    "maoDesc": "Logo no começo da noite, Magulets chegou com aquela energia de quem descobriu o segredo do universo e construiu uma sequência com 10 e 7 — uma mão que, em outros planetas, seria respeitável. O problema é que no mesmo universo estavam Rafa e Oscar, ambos com full houses prontos para amassar o sonho do Grey Galináceo. Dois full houses. Simultâneos. Contra uma sequência. Rafa levou parte, Oscar levou o resto, e Magu ficou olhando para o feltro com aquela expressão de quem percebe que a noite vai ser longa. Israel, que relatou o lance com a objetividade de quem viu tragédias maiores, resumiu com maestria: 'Incrível.' E era. Tragicamente, indescritivelmente incrível.",
+    "persJogador": "Oscar",
+    "persArq": "O Leao",
+    "falas": [
+      {
+        "fala": "Papito consegue uma vitória histórica. Depois de ficar com apenas 2500 fichas, consegue uma recuperação surpreendente e vence a noite. Conseguindo seu hat",
+        "autor": "trick.\" - Israel"
+      },
+      {
+        "fala": "Magu começou a noite fazendo sequência com um 10 e 7 e perde para dois full houses, de Rafa e de Oscar. Incrível.",
+        "autor": "Israel"
+      }
+    ],
+    "jogadores": {
+      "Oscar": "Hat-trick consumado, Papito. 4 KOs, 27.150 fichas e uma recuperação de 2.500 fichas que vai virar lenda — ou pelo menos vai ser mencionada toda vez que alguém quiser desistir. Um rebuy bem investido e uma noite que abriu vantagem real no ranking mensal.",
+      "Pedro": "Pedroca chegou limpo, sem rebuy, fez 1 KO e saiu em segundo como se fosse rotina — porque para ele é. 23.590 pontos e uma perseguição implacável a Oscar que deixa o mês de dezembro interessantíssimo. A consistência do homem é quase irritante.",
+      "Israel": "Grey Galináceo sobreviveu a ser eliminado pelo Magu, deu o rebuy, voltou para eliminar o próprio Heron e fechou em terceiro com 15.400 fichas. 19.220 pontos e o posto de cronista da mão mais dramática da noite — alguém tem que fazer esse trabalho.",
+      "Marcus": "Marcolino: zero rebuys, 1 KO, 4º lugar, 18.345 pontos. Eliminou o Magu na hora certa, não desperdiçou fichas, não entrou em encrenca. Eficiente, calculado e levemente entediante para quem gosta de drama — mas o extrato bancário concorda com o método.",
+      "Heron": "Dois rebuys, 1 KO e uma eliminação pelo Israel que encerrou de vez qualquer esperança da noite. Heron saiu em 5º com 9.100 pontos, tendo sido eliminado duas vezes pelo Oscar e uma pelo Israel — uma jornada de ressurreições malsucedidas que faria São Lázaro reconsiderar.",
+      "Charles": "Charlito foi o fantasma da noite: zero rebuys, zero KOs, 10.000 pontos e uma eliminação silenciosa pelo Oscar na décima mão. Veio, sentou, não fez barulho, foi embora. O poker às vezes é assim, e Charles foi o porta-voz dessa filosofia com 6º lugar.",
+      "Rafa": "Dois rebuys e zero KOs resumem a odisseia do Rafa: foi eliminado pelo Heron, voltou, foi eliminado pelo Magu, voltou de novo, e finalmente foi liquidado pelo Pedro. Três vidas gastas sem nenhum scalp para mostrar. 5.000 pontos e uma conta de rebuys para refletir.",
+      "Magu": "O Magulets fez 3 KOs — Israel, Rafa e o próprio Oscar — e ainda assim terminou em último com 4.800 pontos. Um rebuy, uma sequência destruída por dois full houses no primeiro ato, e uma eliminação pelo Marcus que encerrou tudo antes da hora. Caçador de campeões que não sobreviveu para contar a história."
+    }
   }
 }
