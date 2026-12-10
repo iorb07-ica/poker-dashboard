@@ -5485,6 +5485,188 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
  </div>
  </div>
  </div>
+
+ <!-- Classificação histórica: pódio animado + mapa de calor -->
+ <div id="hof-historico" style="margin-top:22px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+   <span style="font-size:22px;">📜</span>
+   <div>
+    <div style="font-weight:900;font-size:16px;color:#e6edf3;letter-spacing:.2px;">Classificação ano a ano</div>
+    <div style="font-size:11px;color:rgba(255,215,0,0.6);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;">Todas as temporadas desde 2018</div>
+   </div>
+  </div>
+  <div id="hh-pod"></div>
+  <div style="display:flex;align-items:center;gap:10px;margin:26px 0 10px;">
+   <span style="font-size:22px;">🔥</span>
+   <div>
+    <div style="font-weight:900;font-size:16px;color:#e6edf3;letter-spacing:.2px;">Desempenho de cada jogador</div>
+    <div style="font-size:11px;color:rgba(255,215,0,0.6);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;">Toque num jogador para ver a ficha</div>
+   </div>
+  </div>
+  <div id="hh-mapa"></div>
+ </div>
+<style>
+#hof-historico .hh-av{border-radius:50%;object-fit:cover;display:block;background:#1a1f3e;flex:0 0 auto}
+#hof-historico .hh-avw{position:relative;display:inline-block}
+#hof-historico .hh-avw em{position:absolute;right:-6px;bottom:-4px;font-style:normal;line-height:1}
+#hof-historico .r1{box-shadow:0 0 0 3px #ffd700,0 0 18px rgba(255,215,0,.45)}
+#hof-historico .r2{box-shadow:0 0 0 3px #d5deea}
+#hof-historico .r3{box-shadow:0 0 0 3px #f0a868}
+#hof-historico .rn{box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+#hof-historico .hh-yrs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+#hof-historico .hh-yrs button{scroll-snap-align:center;flex:0 0 auto;font-weight:800;font-size:14px;color:#8ea0bd;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:8px 11px;cursor:pointer;min-height:40px}
+#hof-historico .hh-yrs button.on{color:#111;background:#ffd700;border-color:#ffd700}
+#hof-historico .hh-ctl{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;gap:10px}
+#hof-historico .hh-ctl button{font-weight:700;font-size:13px;border:0;border-radius:999px;padding:9px 14px;background:#3b82f6;color:#fff;cursor:pointer;min-height:40px;white-space:nowrap}
+#hof-historico .hh-ano{font-weight:900;font-size:34px;color:#ffd700;line-height:1}
+#hof-historico .hh-stand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px;height:240px;margin-top:6px}
+#hof-historico .hh-st{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+#hof-historico .hh-who{text-align:center;opacity:0;transform:translateY(-14px);transition:opacity .45s,transform .45s;display:flex;flex-direction:column;align-items:center;max-width:100%}
+#hof-historico .hh-who .fw{margin-bottom:4px}
+#hof-historico .hh-who i{font-style:normal;font-size:28px;display:block}
+#hof-historico .hh-who b{font-size:15px;color:#e6edf3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#hof-historico .hh-blk{width:100%;border-radius:10px 10px 4px 4px;height:0;transition:height .6s cubic-bezier(.2,.9,.3,1.2);display:flex;align-items:flex-start;justify-content:center;font-weight:900;font-size:26px;padding-top:6px;color:rgba(0,0,0,.55);overflow:hidden}
+#hof-historico .c1 .hh-blk{background:linear-gradient(#ffe45c,#c9a400)}
+#hof-historico .c2 .hh-blk{background:linear-gradient(#eef2f8,#9aa6b8)}
+#hof-historico .c3 .hh-blk{background:linear-gradient(#f4b37c,#a8642e)}
+#hof-historico .hh-stand.up .hh-who{opacity:1;transform:none}
+#hof-historico .hh-stand.up .c1 .hh-blk{height:58%}
+#hof-historico .hh-stand.up .c2 .hh-blk{height:43%}
+#hof-historico .hh-stand.up .c3 .hh-blk{height:31%}
+#hof-historico .c1 .hh-who{transition-delay:.55s}
+#hof-historico .c2 .hh-who{transition-delay:.35s}
+#hof-historico .c3 .hh-who{transition-delay:.2s}
+#hof-historico .hh-rest{margin-top:12px}
+#hof-historico .hh-rr{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.07);color:#ccd8ea;opacity:0;transform:translateX(-10px);transition:.35s}
+#hof-historico .hh-rest.up .hh-rr{opacity:1;transform:none}
+#hof-historico .hh-rr u{text-decoration:none;font-weight:800;font-size:12px;color:#34d399;width:26px}
+#hof-historico .hh-nota{font-size:12px;color:#8ea0bd;margin-top:8px}
+#hof-historico .hh-hm{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#hof-historico .hh-hm table{border-collapse:separate;border-spacing:3px;font-size:12px}
+#hof-historico .hh-hm th{font-weight:700;font-size:11px;color:#8ea0bd;padding:2px 3px}
+#hof-historico .hh-hm td{width:30px;min-width:30px;height:30px;text-align:center;border-radius:7px;font-weight:800;padding:0}
+#hof-historico .hh-hm td.nm{width:auto;text-align:left;padding-right:6px;color:#e6edf3;font-weight:700;white-space:nowrap;cursor:pointer;background:none;position:sticky;left:0;background:#0d1426;z-index:1}
+#hof-historico .hh-hm td.nm span{display:inline-flex;align-items:center;gap:6px}
+#hof-historico .hh-hm tr{cursor:pointer}
+#hof-historico .hh-hm tr.sel td.nm{color:#ffd700}
+#hof-historico .hh-ficha{margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(255,215,0,.3);background:rgba(255,215,0,.05)}
+#hof-historico .hh-ficha .fh{display:flex;align-items:center;gap:12px}
+#hof-historico .hh-ficha h3{margin:0;font-size:20px;font-weight:900;color:#e6edf3}
+#hof-historico .hh-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+#hof-historico .hh-kp div{text-align:center;padding:7px 2px;border-radius:10px;background:rgba(255,255,255,.04)}
+#hof-historico .hh-kp b{display:block;font-weight:900;font-size:20px;color:#e6edf3}
+#hof-historico .hh-kp small{font-size:11px;color:#8ea0bd}
+@media(prefers-reduced-motion:reduce){#hof-historico *{transition:none!important}}
+</style>
+<script>
+(function(){
+  // Classificação final de cada temporada (planilha oficial). A temporada atual é calculada ao vivo pelo ledger.
+  var HIST = {
+    2025:['Marcus','Israel','Magu','Heron','Pedro','Oscar','Cristiano','Leo','Charles'],
+    2024:['Israel','Magu','Pedro','Oscar','Ezra','Heron','Cristiano','Marcus','Filipe'],
+    2023:['Magu','Marcus','Filipe','Israel','Rafa','Pedro','Cristiano','Oscar','Ewe'],
+    2022:['Israel','Cristiano','Pedro','Oscar','Marcus','Filipe','Rafa','Magu','Ewe'],
+    2021:['Israel','Magu','Rafa','Filipe','Ewe','Oscar','Cristiano','Marcus','Fabian','Pedro'],
+    2020:['Magu','Israel','Rafa','Ewe','Oscar','Fabian','Cristiano','Filipe','João'],
+    2019:['Israel','Magu','Rafa','Ewe','Oscar','Cristiano','Filipe'],
+    2018:['Israel','Magu','Oscar','Rafa','Cristiano','Filipe','Quenio','Ewe','Lucca']
+  };
+  var MED=['🏆','🥈','🥉'];
+  var ANOS=[], DADOS={}, ATUAL=null, WKATUAL=0, _timer=null, _sel='Israel';
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function foto(n){ var P=window.PLAYER_PHOTOS||{}; var f=P[n]||(n==='Cristiano'?P['Cris']:''); return (f&&String(f).indexOf('data:image')===0)?f:''; }
+  function av(n,sz,ring,medalha){
+    var f=foto(n); if(!f) return '';
+    var i='<img class="hh-av '+(ring||'rn')+'" src="'+f+'" alt="" style="width:'+sz+'px;height:'+sz+'px">';
+    return medalha?'<span class="hh-avw">'+i+'<em style="font-size:'+Math.round(sz*.38)+'px">'+medalha+'</em></span>':i;
+  }
+  function montar(){
+    DADOS={}; Object.keys(HIST).forEach(function(a){DADOS[a]=HIST[a];});
+    ATUAL=null; WKATUAL=0;
+    var L=(window.DATA&&window.DATA.ledger)||window.RAW||[];
+    var ano=0; L.forEach(function(r){var a=+r.ano||0; if(a>ano) ano=a;});
+    if(ano&&!HIST[ano]){
+      var t={};
+      L.forEach(function(r){
+        if((+r.ano||0)!==ano||r.faltou) return;
+        var n=String(r.jogador||'').trim(); if(n.toLowerCase()==='cris') n='Cristiano';
+        t[n]=(t[n]||0)+(+r.pontos_calc||0);
+        if(+r.wk>WKATUAL) WKATUAL=+r.wk;
+      });
+      var lista=Object.keys(t).sort(function(a,b){return t[b]-t[a];});
+      if(lista.length){ DADOS[ano]=lista; ATUAL=ano; }
+    }
+    ANOS=Object.keys(DADOS).map(Number).sort(function(a,b){return a-b;});
+  }
+  function pos(n,a){var i=DADOS[a].indexOf(n); return i<0?null:i+1;}
+
+  // ── Pódio animado ──
+  function renderPodio(){
+    var el=document.getElementById('hh-pod'); if(!el) return;
+    el.innerHTML='<div class="hh-yrs">'+ANOS.map(function(a){return '<button type="button" data-a="'+a+'">'+a+'</button>';}).join('')+'</div>'
+      +'<div class="hh-ctl"><span class="hh-ano"></span><button type="button" class="hh-play">▶ Replay '+ANOS[0]+' → '+ANOS[ANOS.length-1]+'</button></div>'
+      +'<div class="hh-stand">'+[2,1,3].map(function(p){return '<div class="hh-st c'+p+'"><div class="hh-who"><div class="fw"></div><b></b></div><div class="hh-blk">'+p+'</div></div>';}).join('')+'</div>'
+      +'<div class="hh-rest"></div>';
+    var stand=el.querySelector('.hh-stand'), rest=el.querySelector('.hh-rest'), yrs=el.querySelector('.hh-yrs');
+    function mostra(a){
+      Array.prototype.forEach.call(yrs.querySelectorAll('button'),function(b){
+        var on=+b.getAttribute('data-a')===a; b.classList.toggle('on',on);
+        if(on){ try{ yrs.scrollTo({left:b.offsetLeft-yrs.clientWidth/2+b.offsetWidth/2,behavior:'smooth'}); }catch(e){} }
+      });
+      el.querySelector('.hh-ano').textContent=a+(a===ATUAL?'*':'');
+      stand.classList.remove('up'); rest.classList.remove('up');
+      void stand.offsetWidth;
+      var L=DADOS[a];
+      [1,2,3].forEach(function(p){
+        var n=L[p-1]||'-';
+        stand.querySelector('.c'+p+' b').textContent=n;
+        stand.querySelector('.c'+p+' .fw').innerHTML=foto(n)?av(n,p===1?74:60,'r'+p,MED[p-1]):'<i>'+MED[p-1]+'</i>';
+      });
+      rest.innerHTML=L.slice(3).map(function(n,j){return '<div class="hh-rr" style="transition-delay:'+(.8+j*.07)+'s"><u>'+(j+4)+'º</u>'+av(n,28)+esc(n)+'</div>';}).join('')
+        +(a===ATUAL?'<div class="hh-nota">* temporada em andamento, até a WK'+WKATUAL+'</div>':'');
+      requestAnimationFrame(function(){ stand.classList.add('up'); rest.classList.add('up'); });
+    }
+    Array.prototype.forEach.call(yrs.querySelectorAll('button'),function(b){
+      b.onclick=function(){ clearInterval(_timer); mostra(+b.getAttribute('data-a')); };
+    });
+    el.querySelector('.hh-play').onclick=function(){
+      clearInterval(_timer); var i=0; mostra(ANOS[0]);
+      _timer=setInterval(function(){ i++; if(i>=ANOS.length){clearInterval(_timer);return;} mostra(ANOS[i]); },2200);
+    };
+    mostra(ANOS[ANOS.length-1]);
+  }
+
+  // ── Mapa de calor + ficha ──
+  function stats(n){
+    var ps=ANOS.filter(function(a){return a!==ATUAL;}).map(function(a){return pos(n,a);}).filter(Boolean);
+    if(!ps.length) return {t:0,pd:0,best:'-',med:null,n:0};
+    var soma=ps.reduce(function(a,b){return a+b;},0);
+    return {t:ps.filter(function(p){return p===1;}).length, pd:ps.filter(function(p){return p<=3;}).length, best:Math.min.apply(null,ps), med:soma/ps.length, n:ps.length};
+  }
+  function cor(p){ if(!p) return 'rgba(255,255,255,.025)'; if(p===1) return '#ffd700'; if(p===2) return '#d5deea'; if(p===3) return '#f0a868'; return 'rgba(52,211,153,'+Math.max(.08,.55-(p-4)*.08)+')'; }
+  function renderMapa(){
+    var el=document.getElementById('hh-mapa'); if(!el) return;
+    var jog=[]; ANOS.forEach(function(a){DADOS[a].forEach(function(n){ if(jog.indexOf(n)<0) jog.push(n); });});
+    var ord=jog.slice().sort(function(a,b){var A=stats(a),B=stats(b); return B.t-A.t||B.pd-A.pd||(A.med||99)-(B.med||99);});
+    if(ord.indexOf(_sel)<0) _sel=ord[0];
+    var s=stats(_sel);
+    el.innerHTML='<div class="hh-hm"><table><tr><th></th>'+ANOS.map(function(a){return '<th>'+String(a).slice(2)+(a===ATUAL?'*':'')+'</th>';}).join('')+'</tr>'
+      +ord.map(function(n){return '<tr class="'+(n===_sel?'sel':'')+'" data-n="'+esc(n)+'"><td class="nm"><span>'+av(n,22)+esc(n)+'</span></td>'+ANOS.map(function(a){var p=pos(n,a);return '<td style="background:'+cor(p)+';color:'+(p&&p<=3?'#111':'#e6edf3')+'">'+(p||'')+'</td>';}).join('')+'</tr>';}).join('')
+      +'</table></div>'
+      +'<div class="hh-ficha"><div class="fh">'+av(_sel,64,s.t?'r1':(s.pd?'r2':'rn'))+'<h3>'+esc(_sel)+'</h3></div>'
+      +'<div class="hh-kp"><div><b style="color:#ffd700">'+s.t+'</b><small>títulos</small></div><div><b>'+s.pd+'</b><small>pódios</small></div><div><b>'+(s.n?s.best+'º':'-')+'</b><small>melhor</small></div><div><b>'+(s.n?s.med.toFixed(1)+'º':'-')+'</b><small>média</small></div></div>'
+      +'<div class="hh-nota">'+(s.n?s.n+' temporada'+(s.n>1?'s':'')+' encerrada'+(s.n>1?'s':''):'Nenhuma temporada encerrada ainda')+(ATUAL?' · '+ATUAL+' (em andamento) entra na conta quando fechar':'')+'</div></div>';
+    Array.prototype.forEach.call(el.querySelectorAll('tr[data-n]'),function(r){ r.onclick=function(){ _sel=r.getAttribute('data-n'); renderMapa(); }; });
+    var hm=el.querySelector('.hh-hm'); if(hm){ hm.scrollLeft=hm.scrollWidth; }
+  }
+
+  var _feito=false; // scroll do mapa começa nas temporadas mais recentes
+  function render(){ try{ montar(); renderPodio(); renderMapa(); _feito=true; }catch(e){ console.warn('Classificação histórica:',e); } }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
+  window.addEventListener('load',function(){ render(); });
+  window.renderHofHistorico=render;
+})();
+</script>
  </div><!-- fim hof-body -->
  </div>
 </div>
@@ -5718,9 +5900,9 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
  <span class="tab-label">Rivais</span>
  </button>
  <!-- Feedback discreto na tab bar -->
- <button class="tab-item" style="--tab-color:#6366f1" onclick="feedbackOpen()" data-tab="feedback" title="Reportar bug ou sugestao">
- <span class="tab-icon">&#128172;</span>
- <span class="tab-label">Feedback</span>
+ <button class="tab-item" style="--tab-color:#ffd700" onclick="tabNav('card-hall-da-fama')" data-tab="hof" title="Hall da Fama e história dos anos">
+ <span class="tab-icon">&#128081;</span>
+ <span class="tab-label">Hall</span>
  </button>
 </nav>
 
@@ -5749,6 +5931,10 @@ function tabNav(cardId){
   if(cardId === 'card-hall-da-fama'){
     if(hofCard) hofCard.classList.add('hof-ativo');
     if(torCard) torCard.classList.add('hof-ativo');
+    // Abre o Hall da Fama (medalhas + história dos anos) ao chegar pela barra de baixo
+    var _hb=document.getElementById('hof-body');
+    if(_hb && _hb.getAttribute('data-open')!=='true' && typeof window.toggleCard==='function'){ window.toggleCard('hof-body','hof-arrow'); }
+    if(typeof window.renderHofHistorico==='function'){ setTimeout(window.renderHofHistorico,60); }
   } else {
     if(hofCard) hofCard.classList.remove('hof-ativo');
     if(torCard) torCard.classList.remove('hof-ativo');
@@ -5829,6 +6015,7 @@ function tabNav(cardId){
     { tab:'saldo',       id:'card-saldo-financeiro' },
     { tab:'atas',        id:'card-atas' },
     { tab:'rivalidades', id:'card-rivalidades' },
+    { tab:'hof',         id:'card-hall-da-fama' },
   ];
 
   var _currentTab = null;
