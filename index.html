@@ -5085,314 +5085,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
 </div>
 
 <div id="torneios-hof-wrapper" style="margin-top:16px;width:100%;display:flex;flex-direction:column;gap:0;">
-<div id="card-torneios" style="width:100%;box-sizing:border-box;">
- <div class="card" style="padding:0;">
-
- <!-- Título colapsável -->
- <div id="tour-hdr-torneios" onclick="window.toggleCard('torneios-body','torneios-arrow')" style="display:flex;align-items:center;gap:14px;padding:20px 18px;cursor:pointer;user-select:none;">
- <span style="font-size:42px;line-height:1;filter:drop-shadow(0 4px 16px rgba(255,80,0,.7));">🥩</span>
- <div style="flex:1;">
- <div style="font-size:19px;font-weight:900;color:#e6edf3;letter-spacing:.2px;">Torneios Especiais</div>
- <div style="font-size:11px;color:#9fb3d4;text-transform:uppercase;letter-spacing:.7px;margin-top:2px;">Poker do Plaza · Ranking de Títulos</div>
- </div>
- <div style="display:flex;align-items:center;gap:8px;">
-
- <span id="torneios-arrow" style="font-size:20px;color:#9fb3d4;transition:transform .3s;transform:rotate(180deg);">&#9662;</span>
- </div>
- </div>
-
- <!-- Corpo colapsável -->
- <div id="torneios-body" data-open="false" style="padding:0 18px 18px;display:none;">
-
- <!-- Títulos históricos colapsável -->
- <div style="margin-bottom:8px;">
- <div onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:8px;">
- <div style="font-size:11px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.5px;">&#129351; Ranking de Títulos</div>
- <span style="font-size:14px;color:#4a6080;">&#9660;</span>
- </div>
- <div style="display:block;">
- <div>
-
- <!-- Magu — 3 títulos (1º lugar) -->
- <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,180,0,.05));border:1px solid rgba(255,215,0,.3);margin-bottom:10px;">
- <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2.5px solid rgba(255,215,0,.6);" data-player="Magu"><span class="hof-init">M</span></div>
- <div>
- <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Magu</div>
- <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- </div>
- </div>
- </div>
-
- <!-- Israel — 2 títulos -->
- <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
- <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Israel"><span class="hof-init">I</span></div>
- <div>
- <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Israel</div>
- <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- </div>
- </div>
- </div>
-
- <!-- Ewe — 2 títulos -->
- <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
- <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Ewe"><span class="hof-init">E</span></div>
- <div>
- <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Ewe</div>
- <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- </div>
- </div>
- </div>
-
- <!-- Filipe — 2 títulos -->
- <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
- <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Filipe"><span class="hof-init">Fi</span></div>
- <div>
- <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Filipe</div>
- <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- </div>
- </div>
- </div>
-
- <!-- Rafa — 2 títulos -->
- <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
- <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Rafa"><span class="hof-init">R</span></div>
- <div>
- <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Rafa</div>
- <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- </div>
- </div>
- </div>
-
- <!-- Pedro — 1 título -->
- <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
- <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Pedro"><span class="hof-init">P</span></div>
- <div>
- <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Pedro</div>
- <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- </div>
- </div>
- </div>
-
- <!-- Oscar — 1 título -->
- <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
- <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Oscar"><span class="hof-init">O</span></div>
- <div>
- <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Oscar</div>
- <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- </div>
- </div>
- </div>
-<!-- Heron — 1 título -->
- <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
- <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Heron"><span class="hof-init">H</span></div>
- <div>
- <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Heron</div>
- <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
- <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
- </div>
- </div>
- </div>
-
- </div>
- </div>
- </div>
- <!-- ══ WIZARD: REGISTRO DE TORNEIO ESPECIAL ══ -->
- <div style="margin-top:20px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;">
-
- <!-- Histórico de torneios -->
- <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
- <div style="font-size:12px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.5px;">&#127942; Torneios Registrados</div>
- <button onclick="torAdminNovo()" style="background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(245,158,11,.1));border:1px solid rgba(245,158,11,.4);border-radius:8px;color:#fbbf24;font-size:12px;font-weight:700;padding:6px 14px;cursor:pointer;">+ Novo Torneio</button>
- </div>
- <div id="tor-historico" style="display:flex;flex-direction:column;gap:8px;margin-bottom:4px;"></div>
-
- </div>
- </div>
-
- <!-- ══ WIZARD MODAL ══ -->
- <div id="tor-wizard-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9995;background:rgba(0,0,0,.85);-webkit-align-items:flex-end;justify-content:center;">
- <div id="tor-wizard-box" style="background:linear-gradient(145deg,#0a1020,#0d1629);border:1px solid rgba(245,158,11,.2);border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;padding:0 0 env(safe-area-inset-bottom);">
-
- <!-- Header -->
- <div style="position:sticky;top:0;background:#0a1020;border-bottom:1px solid rgba(255,255,255,.07);padding:14px 18px 10px;z-index:2;">
- <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
- <div id="tor-wiz-titulo" style="font-size:16px;font-weight:900;color:#e6edf3;">Novo Torneio</div>
- <div style="display:flex;gap:8px;align-items:center;">
- <button onclick="torWizRascunho()" style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);border-radius:7px;color:#fbbf24;font-size:11px;font-weight:700;padding:5px 10px;cursor:pointer;">&#128190; Rascunho</button>
- <button onclick="torWizFechar()" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#fca5a5;font-size:16px;font-weight:800;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#10005;</button>
- </div>
- </div>
- <!-- Progress bar -->
- <div style="display:flex;gap:4px;">
- <div class="tor-step-dot" data-step="1" style="flex:1;height:4px;border-radius:2px;background:rgba(245,158,11,.8);"></div>
- <div class="tor-step-dot" data-step="2" style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.15);"></div>
- <div class="tor-step-dot" data-step="3" style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.15);"></div>
- <div class="tor-step-dot" data-step="4" style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.15);"></div>
- </div>
- <div style="display:flex;justify-content:space-between;margin-top:4px;">
- <span style="font-size:9px;color:#4a6080;">Jogadores</span>
- <span style="font-size:9px;color:#4a6080;">Financeiro</span>
- <span style="font-size:9px;color:#4a6080;">Despesas</span>
- <span style="font-size:9px;color:#4a6080;">Resultado</span>
- </div>
- </div>
-
- <!-- Steps container -->
- <div style="padding:16px 18px 20px;">
-
- <!-- STEP 1: Jogadores -->
- <div id="tor-step-1">
- <div style="font-size:13px;font-weight:700;color:#f59e0b;margin-bottom:4px;">&#127919; Informações do Torneio</div>
- <input id="tor-nome" placeholder="Nome do torneio (ex: Churrasco de Verão)" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(245,158,11,.25);border-radius:8px;color:#e6edf3;padding:9px 12px;font-size:13px;margin-bottom:8px;" />
- <input id="tor-data" placeholder="Data (ex: Mar 2026)" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(245,158,11,.25);border-radius:8px;color:#e6edf3;padding:9px 12px;font-size:13px;margin-bottom:16px;" />
-
- <div style="font-size:13px;font-weight:700;color:#f59e0b;margin-bottom:10px;">&#128101; Quem vai jogar?</div>
- <div id="tor-jogadores-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
-
- <!-- Adicionar convidado -->
- <div style="display:flex;gap:8px;margin-bottom:4px;">
- <input id="tor-conv-input" placeholder="Nome do convidado" style="flex:1;background:#060d1a;border:1px solid rgba(139,92,246,.3);border-radius:8px;color:#e6edf3;padding:8px 12px;font-size:13px;" />
- <button onclick="torAddConvidado()" style="background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.35);border-radius:8px;color:#a78bfa;font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer;white-space:nowrap;">+ Add</button>
- </div>
- <div id="tor-convidados-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
- </div>
-
- <!-- STEP 2: Financeiro -->
- <div id="tor-step-2" style="display:none;">
- <div style="font-size:13px;font-weight:700;color:#a5b4fc;margin-bottom:12px;">&#128176; Valores do Torneio</div>
- <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;">
- <div>
- <div style="font-size:10px;color:#6b82a0;margin-bottom:4px;font-weight:700;">BUYIN (R$)</div>
- <input id="tor-vlr-buyin" type="number" value="25" min="0" step="0.01" oninput="torRecalcFinanceiro()" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(245,158,11,.3);border-radius:8px;color:#fbbf24;padding:9px 8px;font-size:14px;font-weight:700;text-align:center;" />
- </div>
- <div>
- <div style="font-size:10px;color:#6b82a0;margin-bottom:4px;font-weight:700;">REBUY (R$)</div>
- <input id="tor-vlr-rebuy" type="number" value="25" min="0" step="0.01" oninput="torRecalcFinanceiro()" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(99,102,241,.3);border-radius:8px;color:#a5b4fc;padding:9px 8px;font-size:14px;font-weight:700;text-align:center;" />
- </div>
- <div>
- <div style="font-size:10px;color:#6b82a0;margin-bottom:4px;font-weight:700;">ADDON (R$)</div>
- <input id="tor-vlr-addon" type="number" value="50" min="0" step="0.01" oninput="torRecalcFinanceiro()" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(16,185,129,.3);border-radius:8px;color:#34d399;padding:9px 8px;font-size:14px;font-weight:700;text-align:center;" />
- </div>
- </div>
-
- <!-- Tabela jogadores -->
- <div style="font-size:11px;color:#4a6080;margin-bottom:6px;font-weight:700;text-transform:uppercase;">Registrar por jogador</div>
- <div style="display:grid;grid-template-columns:1fr 80px 50px 64px;gap:6px;padding:4px 8px;margin-bottom:4px;">
- <span style="font-size:10px;color:#4a6080;font-weight:700;">JOGADOR</span>
- <span style="font-size:10px;color:#a5b4fc;font-weight:700;text-align:center;">REBUYS</span>
- <span style="font-size:10px;color:#34d399;font-weight:700;text-align:center;">ADD</span>
- <span style="font-size:10px;color:#6b82a0;font-weight:700;text-align:right;">TOTAL</span>
- </div>
- <div id="tor-fin-rows" style="display:flex;flex-direction:column;gap:5px;margin-bottom:14px;"></div>
-
- <div style="padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
- <span style="font-size:12px;color:#c8d8f0;">&#127974; Pote acumulado</span>
- <span id="tor-pote-display" style="font-size:17px;font-weight:900;color:#fbbf24;">R$ 0,00</span>
- </div>
-
- <!-- Prêmios -->
- <div style="background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:12px 14px;">
- <div style="font-size:11px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">&#127942; Distribuição do Pote (%)</div>
- <div style="display:flex;flex-direction:column;gap:8px;">
- <div style="display:flex;align-items:center;gap:10px;">
- <span style="font-size:18px;width:22px;text-align:center;">&#129351;</span>
- <span style="font-size:12px;color:#fde68a;width:60px;">1&#186; lugar</span>
- <input id="tor-pct-1" type="number" min="0" max="100" value="50" oninput="torAtualizarPremios()" style="width:60px;background:#060d1a;border:1px solid rgba(253,230,138,.3);border-radius:8px;color:#fde68a;padding:7px;font-size:13px;text-align:center;" />
- <span style="font-size:11px;color:#6b82a0;">%</span>
- <span id="tor-val-p1" style="flex:1;text-align:right;font-size:13px;font-weight:700;color:#fde68a;">R$ 0,00</span>
- </div>
- <div style="display:flex;align-items:center;gap:10px;">
- <span style="font-size:18px;width:22px;text-align:center;">&#129352;</span>
- <span style="font-size:12px;color:#c8d8f0;width:60px;">2&#186; lugar</span>
- <input id="tor-pct-2" type="number" min="0" max="100" value="30" oninput="torAtualizarPremios()" style="width:60px;background:#060d1a;border:1px solid rgba(200,216,240,.2);border-radius:8px;color:#c8d8f0;padding:7px;font-size:13px;text-align:center;" />
- <span style="font-size:11px;color:#6b82a0;">%</span>
- <span id="tor-val-p2" style="flex:1;text-align:right;font-size:13px;font-weight:700;color:#c8d8f0;">R$ 0,00</span>
- </div>
- <div style="display:flex;align-items:center;gap:10px;">
- <span style="font-size:18px;width:22px;text-align:center;">&#129353;</span>
- <span style="font-size:12px;color:#fdba74;width:60px;">3&#186; lugar</span>
- <input id="tor-pct-3" type="number" min="0" max="100" value="20" oninput="torAtualizarPremios()" style="width:60px;background:#060d1a;border:1px solid rgba(253,186,116,.2);border-radius:8px;color:#fdba74;padding:7px;font-size:13px;text-align:center;" />
- <span style="font-size:11px;color:#6b82a0;">%</span>
- <span id="tor-val-p3" style="flex:1;text-align:right;font-size:13px;font-weight:700;color:#fdba74;">R$ 0,00</span>
- </div>
- <div id="tor-pct-aviso" style="display:none;font-size:11px;color:#f87171;">&#9888; Soma <span id="tor-pct-soma">0</span>% — ajuste para 100%</div>
- </div>
- </div>
- </div>
-
- <!-- STEP 3: Despesas -->
- <div id="tor-step-3" style="display:none;">
- <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
- <div style="font-size:13px;font-weight:700;color:#34d399;">&#128184; Despesas Extras</div>
- <button onclick="torAddDespesa()" style="background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);border-radius:7px;color:#34d399;font-size:12px;font-weight:700;padding:5px 12px;cursor:pointer;">+ Despesa</button>
- </div>
- <div style="font-size:11px;color:#4a6080;margin-bottom:10px;">Cada despesa pode ser rateada só entre quem consumiu.</div>
- <div id="tor-despesas-lista" style="display:flex;flex-direction:column;gap:10px;"></div>
- <div id="tor-desp-total" style="display:none;margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.04);font-size:12px;color:#6b82a0;"></div>
- </div>
-
- <!-- STEP 4: Resultado -->
- <div id="tor-step-4" style="display:none;">
- <div style="font-size:13px;font-weight:700;color:#e6edf3;margin-bottom:14px;">&#127942; Resultado Final</div>
-
- <!-- Seleção dos vencedores -->
- <div style="background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:12px 14px;margin-bottom:14px;">
- <div style="font-size:11px;font-weight:800;color:#f59e0b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">&#127942; Quem ficou no pódio?</div>
- <div style="display:flex;flex-direction:column;gap:8px;">
- <div style="display:flex;align-items:center;gap:10px;">
- <span style="font-size:20px;width:24px;text-align:center;">&#129351;</span>
- <span style="font-size:12px;color:#fde68a;font-weight:700;width:60px;">1º lugar</span>
- <select id="tor-venc-1" onchange="torRenderStep4()" style="flex:1;background:#060d1a;border:1px solid rgba(253,230,138,.3);border-radius:8px;color:#fde68a;padding:8px 10px;font-size:13px;font-weight:700;"></select>
- </div>
- <div style="display:flex;align-items:center;gap:10px;">
- <span style="font-size:20px;width:24px;text-align:center;">&#129352;</span>
- <span style="font-size:12px;color:#c8d8f0;font-weight:700;width:60px;">2º lugar</span>
- <select id="tor-venc-2" onchange="torRenderStep4()" style="flex:1;background:#060d1a;border:1px solid rgba(200,216,240,.2);border-radius:8px;color:#c8d8f0;padding:8px 10px;font-size:13px;font-weight:700;"></select>
- </div>
- <div style="display:flex;align-items:center;gap:10px;">
- <span style="font-size:20px;width:24px;text-align:center;">&#129353;</span>
- <span style="font-size:12px;color:#fdba74;font-weight:700;width:60px;">3º lugar</span>
- <select id="tor-venc-3" onchange="torRenderStep4()" style="flex:1;background:#060d1a;border:1px solid rgba(253,186,116,.2);border-radius:8px;color:#fdba74;padding:8px 10px;font-size:13px;font-weight:700;"></select>
- </div>
- </div>
- </div>
-
- <div id="tor-resultado-content" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;"></div>
- <div id="tor-admin-salvar" style="display:none;padding:12px;border-radius:12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);margin-bottom:12px;">
- <div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:4px;">&#128274; Admin — Salvar no histórico</div>
- <div style="font-size:11px;color:#6b82a0;margin-bottom:8px;">Salva definitivamente para todos os jogadores verem.</div>
- <button onclick="torSalvarDefinitivo()" style="width:100%;background:linear-gradient(135deg,#92400e,#f59e0b);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:800;padding:11px;cursor:pointer;">&#128190; Salvar no Histórico</button>
- </div>
- <button onclick="torCompartilharWA()" style="width:100%;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);border-radius:10px;color:#34d399;font-size:13px;font-weight:700;padding:11px;cursor:pointer;">&#128231; Compartilhar no WhatsApp</button>
- </div>
-
- </div>
-
- <!-- Footer navigation -->
- <div style="position:sticky;bottom:0;background:#0a1020;border-top:1px solid rgba(255,255,255,.07);padding:12px 18px;display:flex;gap:8px;">
- <button id="tor-btn-voltar" onclick="torWizVoltar()" style="display:none;flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#6b82a0;font-size:14px;font-weight:700;padding:12px;cursor:pointer;">&#8592; Voltar</button>
- <button id="tor-btn-avancar" onclick="torWizAvancar()" style="flex:1;background:linear-gradient(135deg,#92400e,#f59e0b);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:800;padding:12px;cursor:pointer;">Avançar &#8594;</button>
- </div>
-
- </div>
- </div>
-
- </div><!-- fim torneios-body -->
- </div>
-</div><div id="card-hall-da-fama" style="width:100%;box-sizing:border-box;position:relative;z-index:1;">
+<div id="card-hall-da-fama" style="width:100%;box-sizing:border-box;position:relative;z-index:1;">
  <div class="card" style="padding:0;">
 
  <!-- Título colapsável -->
@@ -5404,7 +5097,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
  Hall da Fama
  <span class="hof-star" style="animation-delay:.5s;">✦</span>
  </div>
- <div style="font-size:11px;color:rgba(255,215,0,0.6);text-transform:uppercase;letter-spacing:.9px;margin-top:3px;">Poker do Plaza · Campeonatos Anuais</div>
+ <div style="font-size:11px;color:rgba(255,215,0,0.6);text-transform:uppercase;letter-spacing:.9px;margin-top:3px;">Campeonatos Anuais · Torneios Especiais</div>
  </div>
  <div style="display:flex;align-items:center;gap:8px;">
  <button onclick="event.stopPropagation();window.abrirEdicaoAdmin('hof')" title="Editar Hall da Fama" style="background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.3);border-radius:8px;width:30px;height:30px;color:#ffd700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✏️</button>
@@ -5414,6 +5107,27 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
 
  <!-- Corpo colapsável -->
  <div id="hof-body" data-open="false" style="padding:0 18px 18px;display:none;">
+ <!-- Abas do Hall da Fama -->
+ <div id="hof-abas" role="tablist" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px;margin-bottom:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);">
+  <button type="button" role="tab" data-aba="plaza" aria-selected="true" onclick="window.hofAba('plaza')" class="hof-aba on">🃏 Poker do Plaza</button>
+  <button type="button" role="tab" data-aba="torneios" aria-selected="false" onclick="window.hofAba('torneios')" class="hof-aba">🥩 Torneios Especiais</button>
+ </div>
+<style>
+#hof-abas .hof-aba{min-height:44px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#7f93b3!important;font-weight:800!important;font-size:clamp(12px,3.3vw,14px)!important;letter-spacing:-.01em;cursor:pointer;padding:8px 4px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none!important;transition:background .2s,color .2s}
+#hof-abas .hof-aba.on{background:linear-gradient(135deg,rgba(255,215,0,.28),rgba(255,180,0,.10))!important;color:#ffd700!important;box-shadow:inset 0 0 0 1.5px rgba(255,215,0,.55)!important}
+</style>
+<script>
+window.hofAba=function(k){
+  var pl=document.getElementById('hof-pane-plaza'), to=document.getElementById('hof-pane-torneios');
+  if(!pl||!to) return;
+  pl.hidden=(k!=='plaza'); to.hidden=(k!=='torneios');
+  var bs=document.querySelectorAll('#hof-abas .hof-aba');
+  for(var i=0;i<bs.length;i++){ var on=bs[i].getAttribute('data-aba')===k; bs[i].classList.toggle('on',on); bs[i].setAttribute('aria-selected',on?'true':'false'); }
+  if(k==='plaza'&&typeof window.renderHofHistorico==='function') setTimeout(window.renderHofHistorico,30);
+};
+</script>
+ <div id="hof-pane-plaza">
+
 
  <!-- Legenda -->
  <div style="display:flex;gap:18px;margin-bottom:18px;padding:10px 14px;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.07);flex-wrap:wrap;">
@@ -5679,6 +5393,316 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
   window.renderHofHistorico=render;
 })();
 </script>
+ </div><!-- fim hof-pane-plaza -->
+ <div id="hof-pane-torneios" hidden>
+<div id="card-torneios" style="width:100%;box-sizing:border-box;">
+ <div style="padding:0;">
+
+ <!-- Título colapsável -->
+ <div id="tour-hdr-torneios" style="display:none;align-items:center;gap:14px;padding:20px 18px;cursor:pointer;user-select:none;">
+ <span style="font-size:42px;line-height:1;filter:drop-shadow(0 4px 16px rgba(255,80,0,.7));">🥩</span>
+ <div style="flex:1;">
+ <div style="font-size:19px;font-weight:900;color:#e6edf3;letter-spacing:.2px;">Torneios Especiais</div>
+ <div style="font-size:11px;color:#9fb3d4;text-transform:uppercase;letter-spacing:.7px;margin-top:2px;">Poker do Plaza · Ranking de Títulos</div>
+ </div>
+ <div style="display:flex;align-items:center;gap:8px;">
+
+ <span id="torneios-arrow" style="font-size:20px;color:#9fb3d4;transition:transform .3s;transform:rotate(180deg);">&#9662;</span>
+ </div>
+ </div>
+
+ <!-- Corpo colapsável -->
+ <div id="torneios-body" data-open="true" style="padding:0;display:block;">
+
+ <!-- Títulos históricos colapsável -->
+ <div style="margin-bottom:8px;">
+ <div onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:8px;">
+ <div style="font-size:11px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.5px;">&#129351; Ranking de Títulos</div>
+ <span style="font-size:14px;color:#4a6080;">&#9660;</span>
+ </div>
+ <div style="display:block;">
+ <div>
+
+ <!-- Magu — 3 títulos (1º lugar) -->
+ <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,180,0,.05));border:1px solid rgba(255,215,0,.3);margin-bottom:10px;">
+ <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2.5px solid rgba(255,215,0,.6);" data-player="Magu"><span class="hof-init">M</span></div>
+ <div>
+ <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Magu</div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Israel — 2 títulos -->
+ <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
+ <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Israel"><span class="hof-init">I</span></div>
+ <div>
+ <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Israel</div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Ewe — 2 títulos -->
+ <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
+ <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Ewe"><span class="hof-init">E</span></div>
+ <div>
+ <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Ewe</div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Rafa — 2 títulos -->
+ <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
+ <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Rafa"><span class="hof-init">R</span></div>
+ <div>
+ <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Rafa</div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Filipe — 1 título -->
+ <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
+ <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Filipe"><span class="hof-init">Fi</span></div>
+ <div>
+ <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Filipe</div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Pedro — 1 título -->
+ <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
+ <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Pedro"><span class="hof-init">P</span></div>
+ <div>
+ <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Pedro</div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Oscar — 1 título -->
+ <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
+ <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Oscar"><span class="hof-init">O</span></div>
+ <div>
+ <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Oscar</div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ </div>
+ </div>
+ </div>
+<!-- Heron — 1 título -->
+ <div style="display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;">
+ <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);" data-player="Heron"><span class="hof-init">H</span></div>
+ <div>
+ <div style="font-weight:800;font-size:17px;color:#e6edf3;margin-bottom:8px;">Heron</div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <span style="font-size:30px;line-height:1;filter:drop-shadow(0 3px 8px rgba(255,215,0,.6));" class="trophy-pulse">🏆</span>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+ </div>
+ <!-- ══ WIZARD: REGISTRO DE TORNEIO ESPECIAL ══ -->
+ <div style="margin-top:20px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;">
+
+ <!-- Histórico de torneios -->
+ <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+ <div style="font-size:12px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.5px;">&#127942; Torneios Registrados</div>
+ <button onclick="torAdminNovo()" style="background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(245,158,11,.1));border:1px solid rgba(245,158,11,.4);border-radius:8px;color:#fbbf24;font-size:12px;font-weight:700;padding:6px 14px;cursor:pointer;">+ Novo Torneio</button>
+ </div>
+ <div id="tor-historico" style="display:flex;flex-direction:column;gap:8px;margin-bottom:4px;"></div>
+
+ </div>
+ </div>
+
+ <!-- ══ WIZARD MODAL ══ -->
+ <div id="tor-wizard-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9995;background:rgba(0,0,0,.85);-webkit-align-items:flex-end;justify-content:center;">
+ <div id="tor-wizard-box" style="background:linear-gradient(145deg,#0a1020,#0d1629);border:1px solid rgba(245,158,11,.2);border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;padding:0 0 env(safe-area-inset-bottom);">
+
+ <!-- Header -->
+ <div style="position:sticky;top:0;background:#0a1020;border-bottom:1px solid rgba(255,255,255,.07);padding:14px 18px 10px;z-index:2;">
+ <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+ <div id="tor-wiz-titulo" style="font-size:16px;font-weight:900;color:#e6edf3;">Novo Torneio</div>
+ <div style="display:flex;gap:8px;align-items:center;">
+ <button onclick="torWizRascunho()" style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);border-radius:7px;color:#fbbf24;font-size:11px;font-weight:700;padding:5px 10px;cursor:pointer;">&#128190; Rascunho</button>
+ <button onclick="torWizFechar()" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#fca5a5;font-size:16px;font-weight:800;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#10005;</button>
+ </div>
+ </div>
+ <!-- Progress bar -->
+ <div style="display:flex;gap:4px;">
+ <div class="tor-step-dot" data-step="1" style="flex:1;height:4px;border-radius:2px;background:rgba(245,158,11,.8);"></div>
+ <div class="tor-step-dot" data-step="2" style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.15);"></div>
+ <div class="tor-step-dot" data-step="3" style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.15);"></div>
+ <div class="tor-step-dot" data-step="4" style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.15);"></div>
+ </div>
+ <div style="display:flex;justify-content:space-between;margin-top:4px;">
+ <span style="font-size:9px;color:#4a6080;">Jogadores</span>
+ <span style="font-size:9px;color:#4a6080;">Financeiro</span>
+ <span style="font-size:9px;color:#4a6080;">Despesas</span>
+ <span style="font-size:9px;color:#4a6080;">Resultado</span>
+ </div>
+ </div>
+
+ <!-- Steps container -->
+ <div style="padding:16px 18px 20px;">
+
+ <!-- STEP 1: Jogadores -->
+ <div id="tor-step-1">
+ <div style="font-size:13px;font-weight:700;color:#f59e0b;margin-bottom:4px;">&#127919; Informações do Torneio</div>
+ <input id="tor-nome" placeholder="Nome do torneio (ex: Churrasco de Verão)" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(245,158,11,.25);border-radius:8px;color:#e6edf3;padding:9px 12px;font-size:13px;margin-bottom:8px;" />
+ <input id="tor-data" placeholder="Data (ex: Mar 2026)" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(245,158,11,.25);border-radius:8px;color:#e6edf3;padding:9px 12px;font-size:13px;margin-bottom:16px;" />
+
+ <div style="font-size:13px;font-weight:700;color:#f59e0b;margin-bottom:10px;">&#128101; Quem vai jogar?</div>
+ <div id="tor-jogadores-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
+
+ <!-- Adicionar convidado -->
+ <div style="display:flex;gap:8px;margin-bottom:4px;">
+ <input id="tor-conv-input" placeholder="Nome do convidado" style="flex:1;background:#060d1a;border:1px solid rgba(139,92,246,.3);border-radius:8px;color:#e6edf3;padding:8px 12px;font-size:13px;" />
+ <button onclick="torAddConvidado()" style="background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.35);border-radius:8px;color:#a78bfa;font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer;white-space:nowrap;">+ Add</button>
+ </div>
+ <div id="tor-convidados-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+ </div>
+
+ <!-- STEP 2: Financeiro -->
+ <div id="tor-step-2" style="display:none;">
+ <div style="font-size:13px;font-weight:700;color:#a5b4fc;margin-bottom:12px;">&#128176; Valores do Torneio</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;">
+ <div>
+ <div style="font-size:10px;color:#6b82a0;margin-bottom:4px;font-weight:700;">BUYIN (R$)</div>
+ <input id="tor-vlr-buyin" type="number" value="25" min="0" step="0.01" oninput="torRecalcFinanceiro()" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(245,158,11,.3);border-radius:8px;color:#fbbf24;padding:9px 8px;font-size:14px;font-weight:700;text-align:center;" />
+ </div>
+ <div>
+ <div style="font-size:10px;color:#6b82a0;margin-bottom:4px;font-weight:700;">REBUY (R$)</div>
+ <input id="tor-vlr-rebuy" type="number" value="25" min="0" step="0.01" oninput="torRecalcFinanceiro()" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(99,102,241,.3);border-radius:8px;color:#a5b4fc;padding:9px 8px;font-size:14px;font-weight:700;text-align:center;" />
+ </div>
+ <div>
+ <div style="font-size:10px;color:#6b82a0;margin-bottom:4px;font-weight:700;">ADDON (R$)</div>
+ <input id="tor-vlr-addon" type="number" value="50" min="0" step="0.01" oninput="torRecalcFinanceiro()" style="width:100%;box-sizing:border-box;background:#060d1a;border:1px solid rgba(16,185,129,.3);border-radius:8px;color:#34d399;padding:9px 8px;font-size:14px;font-weight:700;text-align:center;" />
+ </div>
+ </div>
+
+ <!-- Tabela jogadores -->
+ <div style="font-size:11px;color:#4a6080;margin-bottom:6px;font-weight:700;text-transform:uppercase;">Registrar por jogador</div>
+ <div style="display:grid;grid-template-columns:1fr 80px 50px 64px;gap:6px;padding:4px 8px;margin-bottom:4px;">
+ <span style="font-size:10px;color:#4a6080;font-weight:700;">JOGADOR</span>
+ <span style="font-size:10px;color:#a5b4fc;font-weight:700;text-align:center;">REBUYS</span>
+ <span style="font-size:10px;color:#34d399;font-weight:700;text-align:center;">ADD</span>
+ <span style="font-size:10px;color:#6b82a0;font-weight:700;text-align:right;">TOTAL</span>
+ </div>
+ <div id="tor-fin-rows" style="display:flex;flex-direction:column;gap:5px;margin-bottom:14px;"></div>
+
+ <div style="padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+ <span style="font-size:12px;color:#c8d8f0;">&#127974; Pote acumulado</span>
+ <span id="tor-pote-display" style="font-size:17px;font-weight:900;color:#fbbf24;">R$ 0,00</span>
+ </div>
+
+ <!-- Prêmios -->
+ <div style="background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:12px 14px;">
+ <div style="font-size:11px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">&#127942; Distribuição do Pote (%)</div>
+ <div style="display:flex;flex-direction:column;gap:8px;">
+ <div style="display:flex;align-items:center;gap:10px;">
+ <span style="font-size:18px;width:22px;text-align:center;">&#129351;</span>
+ <span style="font-size:12px;color:#fde68a;width:60px;">1&#186; lugar</span>
+ <input id="tor-pct-1" type="number" min="0" max="100" value="50" oninput="torAtualizarPremios()" style="width:60px;background:#060d1a;border:1px solid rgba(253,230,138,.3);border-radius:8px;color:#fde68a;padding:7px;font-size:13px;text-align:center;" />
+ <span style="font-size:11px;color:#6b82a0;">%</span>
+ <span id="tor-val-p1" style="flex:1;text-align:right;font-size:13px;font-weight:700;color:#fde68a;">R$ 0,00</span>
+ </div>
+ <div style="display:flex;align-items:center;gap:10px;">
+ <span style="font-size:18px;width:22px;text-align:center;">&#129352;</span>
+ <span style="font-size:12px;color:#c8d8f0;width:60px;">2&#186; lugar</span>
+ <input id="tor-pct-2" type="number" min="0" max="100" value="30" oninput="torAtualizarPremios()" style="width:60px;background:#060d1a;border:1px solid rgba(200,216,240,.2);border-radius:8px;color:#c8d8f0;padding:7px;font-size:13px;text-align:center;" />
+ <span style="font-size:11px;color:#6b82a0;">%</span>
+ <span id="tor-val-p2" style="flex:1;text-align:right;font-size:13px;font-weight:700;color:#c8d8f0;">R$ 0,00</span>
+ </div>
+ <div style="display:flex;align-items:center;gap:10px;">
+ <span style="font-size:18px;width:22px;text-align:center;">&#129353;</span>
+ <span style="font-size:12px;color:#fdba74;width:60px;">3&#186; lugar</span>
+ <input id="tor-pct-3" type="number" min="0" max="100" value="20" oninput="torAtualizarPremios()" style="width:60px;background:#060d1a;border:1px solid rgba(253,186,116,.2);border-radius:8px;color:#fdba74;padding:7px;font-size:13px;text-align:center;" />
+ <span style="font-size:11px;color:#6b82a0;">%</span>
+ <span id="tor-val-p3" style="flex:1;text-align:right;font-size:13px;font-weight:700;color:#fdba74;">R$ 0,00</span>
+ </div>
+ <div id="tor-pct-aviso" style="display:none;font-size:11px;color:#f87171;">&#9888; Soma <span id="tor-pct-soma">0</span>% — ajuste para 100%</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- STEP 3: Despesas -->
+ <div id="tor-step-3" style="display:none;">
+ <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+ <div style="font-size:13px;font-weight:700;color:#34d399;">&#128184; Despesas Extras</div>
+ <button onclick="torAddDespesa()" style="background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);border-radius:7px;color:#34d399;font-size:12px;font-weight:700;padding:5px 12px;cursor:pointer;">+ Despesa</button>
+ </div>
+ <div style="font-size:11px;color:#4a6080;margin-bottom:10px;">Cada despesa pode ser rateada só entre quem consumiu.</div>
+ <div id="tor-despesas-lista" style="display:flex;flex-direction:column;gap:10px;"></div>
+ <div id="tor-desp-total" style="display:none;margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.04);font-size:12px;color:#6b82a0;"></div>
+ </div>
+
+ <!-- STEP 4: Resultado -->
+ <div id="tor-step-4" style="display:none;">
+ <div style="font-size:13px;font-weight:700;color:#e6edf3;margin-bottom:14px;">&#127942; Resultado Final</div>
+
+ <!-- Seleção dos vencedores -->
+ <div style="background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+ <div style="font-size:11px;font-weight:800;color:#f59e0b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">&#127942; Quem ficou no pódio?</div>
+ <div style="display:flex;flex-direction:column;gap:8px;">
+ <div style="display:flex;align-items:center;gap:10px;">
+ <span style="font-size:20px;width:24px;text-align:center;">&#129351;</span>
+ <span style="font-size:12px;color:#fde68a;font-weight:700;width:60px;">1º lugar</span>
+ <select id="tor-venc-1" onchange="torRenderStep4()" style="flex:1;background:#060d1a;border:1px solid rgba(253,230,138,.3);border-radius:8px;color:#fde68a;padding:8px 10px;font-size:13px;font-weight:700;"></select>
+ </div>
+ <div style="display:flex;align-items:center;gap:10px;">
+ <span style="font-size:20px;width:24px;text-align:center;">&#129352;</span>
+ <span style="font-size:12px;color:#c8d8f0;font-weight:700;width:60px;">2º lugar</span>
+ <select id="tor-venc-2" onchange="torRenderStep4()" style="flex:1;background:#060d1a;border:1px solid rgba(200,216,240,.2);border-radius:8px;color:#c8d8f0;padding:8px 10px;font-size:13px;font-weight:700;"></select>
+ </div>
+ <div style="display:flex;align-items:center;gap:10px;">
+ <span style="font-size:20px;width:24px;text-align:center;">&#129353;</span>
+ <span style="font-size:12px;color:#fdba74;font-weight:700;width:60px;">3º lugar</span>
+ <select id="tor-venc-3" onchange="torRenderStep4()" style="flex:1;background:#060d1a;border:1px solid rgba(253,186,116,.2);border-radius:8px;color:#fdba74;padding:8px 10px;font-size:13px;font-weight:700;"></select>
+ </div>
+ </div>
+ </div>
+
+ <div id="tor-resultado-content" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;"></div>
+ <div id="tor-admin-salvar" style="display:none;padding:12px;border-radius:12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);margin-bottom:12px;">
+ <div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:4px;">&#128274; Admin — Salvar no histórico</div>
+ <div style="font-size:11px;color:#6b82a0;margin-bottom:8px;">Salva definitivamente para todos os jogadores verem.</div>
+ <button onclick="torSalvarDefinitivo()" style="width:100%;background:linear-gradient(135deg,#92400e,#f59e0b);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:800;padding:11px;cursor:pointer;">&#128190; Salvar no Histórico</button>
+ </div>
+ <button onclick="torCompartilharWA()" style="width:100%;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);border-radius:10px;color:#34d399;font-size:13px;font-weight:700;padding:11px;cursor:pointer;">&#128231; Compartilhar no WhatsApp</button>
+ </div>
+
+ </div>
+
+ <!-- Footer navigation -->
+ <div style="position:sticky;bottom:0;background:#0a1020;border-top:1px solid rgba(255,255,255,.07);padding:12px 18px;display:flex;gap:8px;">
+ <button id="tor-btn-voltar" onclick="torWizVoltar()" style="display:none;flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#6b82a0;font-size:14px;font-weight:700;padding:12px;cursor:pointer;">&#8592; Voltar</button>
+ <button id="tor-btn-avancar" onclick="torWizAvancar()" style="flex:1;background:linear-gradient(135deg,#92400e,#f59e0b);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:800;padding:12px;cursor:pointer;">Avançar &#8594;</button>
+ </div>
+
+ </div>
+ </div>
+
+ </div><!-- fim torneios-body -->
+ </div>
+</div>
+ </div><!-- fim hof-pane-torneios -->
  </div><!-- fim hof-body -->
  </div>
 </div>
@@ -19950,6 +19974,12 @@ function buildRecordes(){
 
   var maxPts = todos.reduce(function(m,r){ return fv(r.pontos_calc)>fv(m.pontos_calc)?r:m; });
   var maxKOs = todos.reduce(function(m,r){ return fv(r.kos)>fv(m.kos)?r:m; });
+  // Empates: todos que alcançaram o recorde aparecem juntos
+  function _wk(w){ return 'WK'+String(w).padStart(2,'0'); }
+  function _empRows(campo, alvo){ return todos.filter(function(r){ return Math.round(fv(r[campo]))===Math.round(alvo); }); }
+  function _empEntries(arr){ if(!arr.length) return []; var mx=arr[0][1]; return arr.filter(function(e){ return Math.abs(e[1]-mx)<1e-9; }); }
+  var tiePts = _empRows('pontos_calc', fv(maxPts.pontos_calc)).map(function(r){ return {nome:r.jogador, txt:r.jogador+' — '+_wk(r.wk)}; });
+  var tieKOs = _empRows('kos', fv(maxKOs.kos)).map(function(r){ return {nome:r.jogador, txt:r.jogador+' — '+_wk(r.wk)}; });
   var maxReb = todos.reduce(function(m,r){ return fv(r.rebuys)>fv(m.rebuys)?r:m; });
 
   var jogs2 = Array.from(new Set(ledger.map(function(r){ return r.jogador; })));
@@ -19957,7 +19987,9 @@ function buildRecordes(){
 
   var vits = {};
   todos.forEach(function(r){ if(fv(r.posicao)===1) vits[r.jogador]=(vits[r.jogador]||0)+1; });
-  var maisVit = Object.entries(vits).sort(function(a,b){ return b[1]-a[1]; })[0]||['—',0];
+  var _vitArr = Object.entries(vits).sort(function(a,b){ return b[1]-a[1]; });
+  var maisVit = _vitArr[0]||['—',0];
+  var tieVit = _empEntries(_vitArr).map(function(e){ return {nome:e[0], txt:e[0]}; });
 
   // Maior streak de vitórias
   var bestStreak={jog:'—',val:0};
@@ -19967,8 +19999,10 @@ function buildRecordes(){
       var r=ledger.find(function(x){ return x.jogador===j&&+x.wk===wk&&fv(x.faltou)!==1; });
       if(r&&fv(r.posicao)===1){streak++;if(streak>best)best=streak;}else{streak=0;}
     });
-    if(best>bestStreak.val) bestStreak={jog:j,val:best};
+    if(best>bestStreak.val) bestStreak={jog:j,val:best,todos:[j]};
+    else if(best>0&&best===bestStreak.val) bestStreak.todos.push(j);
   });
+  var tieStreak = (bestStreak.todos||[]).map(function(j){ return {nome:j, txt:j}; });
 
   // Mais KOs totais
   // 🔥 Em Chamas — maior pontuação em 3 semanas consecutivas
@@ -19978,14 +20012,19 @@ function buildRecordes(){
       var w3=wks2.slice(wi,wi+3);
       var total=todos.filter(function(r){return r.jogador===j&&w3.indexOf(+r.wk)>=0;})
         .reduce(function(s,r){return s+fv(r.pontos_calc);},0);
-      if(total>emChamas.total) emChamas={jog:j,total:Math.round(total),wkIni:w3[0],wkFim:w3[2]};
+      total=Math.round(total);
+      if(total>emChamas.total) emChamas={jog:j,total:total,wkIni:w3[0],wkFim:w3[2],todos:[{nome:j,ini:w3[0],fim:w3[2]}]};
+      else if(total>0&&total===emChamas.total) emChamas.todos.push({nome:j,ini:w3[0],fim:w3[2]});
     }
   });
+  var tieChamas = (emChamas.todos||[]).map(function(t){ return {nome:t.nome, txt:t.nome+' · '+_wk(t.ini)+'–'+_wk(t.fim)+' · melhor sprint do ano'}; });
 
   // 🧟 Sobrevivente: mais rebuys totais no ano (nunca desiste)
   var rebTot={};
   todos.forEach(function(r){ rebTot[r.jogador]=(rebTot[r.jogador]||0)+fv(r.rebuys); });
-  var maisRebTot=Object.entries(rebTot).sort(function(a,b){ return b[1]-a[1]; })[0]||['—',0];
+  var _rebArr=Object.entries(rebTot).sort(function(a,b){ return b[1]-a[1]; });
+  var maisRebTot=_rebArr[0]||['—',0];
+  var tieReb=_empEntries(_rebArr).map(function(e){ return {nome:e[0], txt:e[0]+' — nunca desiste!'}; });
 
   // 🎰 Apostador: maior variância de pontuação (desvio padrão)
   var ptsPorJ={};
@@ -19995,8 +20034,11 @@ function buildRecordes(){
     var arr=ptsPorJ[j]; if(arr.length<3) return;
     var mean=arr.reduce(function(s,v){return s+v;},0)/arr.length;
     var std=Math.sqrt(arr.reduce(function(s,v){return s+Math.pow(v-mean,2);},0)/arr.length);
-    if(std>maiorVariancia.val) maiorVariancia={jog:j,val:Math.round(std)};
+    std=Math.round(std);
+    if(std>maiorVariancia.val) maiorVariancia={jog:j,val:std,todos:[j]};
+    else if(std>0&&std===maiorVariancia.val) maiorVariancia.todos.push(j);
   });
+  var tieVar=(maiorVariancia.todos||[]).map(function(j){ return {nome:j, txt:j+' — ora brilha, ora some'}; });
 
   // 🪑 Mais vezes em último lugar
   var numJogs = jogs2.length;
@@ -20009,7 +20051,9 @@ function buildRecordes(){
       ultimos[r.jogador] = (ultimos[r.jogador]||0) + 1;
     });
   });
-  var maisUltimo = Object.entries(ultimos).sort(function(a,b){ return b[1]-a[1]; })[0]||['—',0];
+  var _ultArr = Object.entries(ultimos).sort(function(a,b){ return b[1]-a[1]; });
+  var maisUltimo = _ultArr[0]||['—',0];
+  var tieUlt = _empEntries(_ultArr).map(function(e){ return {nome:e[0], txt:e[0]+' — cadeira cativa no fim da mesa'}; });
 
   // 💸 Maior sangria: quem perdeu mais dinheiro num único jogo
   var piorSaldo = todos.reduce(function(m,r){ return fv(r.saldo_semana_final)<fv(m.saldo_semana_final)?r:m; });
@@ -20024,25 +20068,30 @@ function buildRecordes(){
     if(kos5<1) return;
     // Se rebuys=0, ratio = kos (perfeito — elimina e nunca morre)
     var ratio = rebs5===0 ? kos5*10 : kos5/rebs5;
-    if(ratio>cacadorFrio.ratio) cacadorFrio={jog:j,ratio:ratio,kos:Math.round(kos5),rebuys:Math.round(rebs5)};
+    var _c={jog:j,ratio:ratio,kos:Math.round(kos5),rebuys:Math.round(rebs5)};
+    if(ratio>cacadorFrio.ratio+1e-9){ cacadorFrio=_c; cacadorFrio.todos=[_c]; }
+    else if(ratio>0&&Math.abs(ratio-cacadorFrio.ratio)<1e-9) cacadorFrio.todos.push(_c);
   });
+  var tieCac=(cacadorFrio.todos||[]).map(function(c){ return {nome:c.jog, txt:c.jog+' · '+c.kos+' KOs e apenas '+c.rebuys+' rebuy'+(c.rebuys!==1?'s':'')+' — estilo assassino'}; });
 
   // 🧙 Sustentou o Ed — antecipações totais ao dealer
   var antecipTot={};
   ledger.forEach(function(r){ antecipTot[r.jogador]=(antecipTot[r.jogador]||0)+fv(r.antecipacao_dealer); });
-  var maisAntecip=Object.entries(antecipTot).filter(function(e){return e[1]>0;}).sort(function(a,b){return b[1]-a[1];})[0]||['—',0];
+  var _antArr=Object.entries(antecipTot).filter(function(e){return e[1]>0;}).sort(function(a,b){return b[1]-a[1];});
+  var maisAntecip=_antArr[0]||['—',0];
+  var tieAnt=_empEntries(_antArr).map(function(e){ return {nome:e[0], txt:e[0]+' · o bruxo Ed. agradece 🎩'}; });
 
   var itens=[
-    {emoji:'🏆',titulo:'Maior pontuação numa noite',  valor:fmt(fv(maxPts.pontos_calc))+' pts',                          detalhe:maxPts.jogador+' — WK'+String(maxPts.wk).padStart(2,'0')},
-    {emoji:'💀',titulo:'Mais KOs numa noite',          valor:fv(maxKOs.kos)+' KOs',                                      detalhe:maxKOs.jogador+' — WK'+String(maxKOs.wk).padStart(2,'0')},
-    {emoji:'🥇',titulo:'Mais vitórias no ano',         valor:maisVit[1]+' vitórias',                                     detalhe:maisVit[0]},
-    {emoji:'⚡',titulo:'Maior streak de vitórias',     valor:bestStreak.val+' seguidas',                                  detalhe:bestStreak.jog},
-    {emoji:'🔥',titulo:'Em Chamas',                   valor:emChamas.total>0?fmt(emChamas.total)+' pts':'—', detalhe:emChamas.jog+' · WK'+String(emChamas.wkIni).padStart(2,'0')+'–WK'+String(emChamas.wkFim).padStart(2,'0')+' · melhor sprint do ano'},
-    {emoji:'🧟',titulo:'Sobrevivente do ano',          valor:Math.round(maisRebTot[1])+' rebuys no total',               detalhe:maisRebTot[0]+' — nunca desiste!'},
-    {emoji:'🐍',titulo:'Caçador Frio',                 valor:(function(){ if(cacadorFrio.jog==='—') return '—'; if(cacadorFrio.rebuys===0) return cacadorFrio.kos+' KOs · 0 mortes'; return (cacadorFrio.kos/cacadorFrio.rebuys).toFixed(2)+' KOs/rebuy'; })(), detalhe:cacadorFrio.jog+' · '+cacadorFrio.kos+' KOs e apenas '+cacadorFrio.rebuys+' rebuy'+(cacadorFrio.rebuys!==1?'s':'')+' — estilo assassino'},
-    {emoji:'🎰',titulo:'Jogador mais imprevisível',    valor:maiorVariancia.val.toLocaleString('pt-BR')+' pts de desvio', detalhe:maiorVariancia.jog+' — ora brilha, ora some'},
-    {emoji:'🪑',titulo:'Lanterninha do ano',           valor:maisUltimo[1]+' x último lugar',                            detalhe:maisUltimo[0]+' — cadeira cativa no fim da mesa'},
-    {emoji:'🧙',titulo:'Sustentou o Ed',              valor:maisAntecip[1]>0?'R$ '+maisAntecip[1].toFixed(2).replace('.',','):'—', detalhe:maisAntecip[0]+' · o bruxo Ed. agradece 🎩'},
+    {emoji:'🏆',titulo:'Maior pontuação numa noite',  valor:fmt(fv(maxPts.pontos_calc))+' pts',                          detalhe:maxPts.jogador+' — WK'+String(maxPts.wk).padStart(2,'0'), holders:tiePts},
+    {emoji:'💀',titulo:'Mais KOs numa noite',          valor:fv(maxKOs.kos)+' KOs',                                      detalhe:maxKOs.jogador+' — WK'+String(maxKOs.wk).padStart(2,'0'), holders:tieKOs},
+    {emoji:'🥇',titulo:'Mais vitórias no ano',         valor:maisVit[1]+' vitórias',                                     detalhe:maisVit[0], holders:tieVit},
+    {emoji:'⚡',titulo:'Maior streak de vitórias',     valor:bestStreak.val+' seguidas',                                  detalhe:bestStreak.jog, holders:tieStreak},
+    {emoji:'🔥',titulo:'Em Chamas',                   valor:emChamas.total>0?fmt(emChamas.total)+' pts':'—', detalhe:emChamas.jog+' · WK'+String(emChamas.wkIni).padStart(2,'0')+'–WK'+String(emChamas.wkFim).padStart(2,'0')+' · melhor sprint do ano', holders:tieChamas},
+    {emoji:'🧟',titulo:'Sobrevivente do ano',          valor:Math.round(maisRebTot[1])+' rebuys no total',               detalhe:maisRebTot[0]+' — nunca desiste!', holders:tieReb},
+    {emoji:'🐍',titulo:'Caçador Frio',                 valor:(function(){ if(cacadorFrio.jog==='—') return '—'; if(cacadorFrio.rebuys===0) return cacadorFrio.kos+' KOs · 0 mortes'; return (cacadorFrio.kos/cacadorFrio.rebuys).toFixed(2)+' KOs/rebuy'; })(), detalhe:cacadorFrio.jog+' · '+cacadorFrio.kos+' KOs e apenas '+cacadorFrio.rebuys+' rebuy'+(cacadorFrio.rebuys!==1?'s':'')+' — estilo assassino', holders:tieCac},
+    {emoji:'🎰',titulo:'Jogador mais imprevisível',    valor:maiorVariancia.val.toLocaleString('pt-BR')+' pts de desvio', detalhe:maiorVariancia.jog+' — ora brilha, ora some', holders:tieVar},
+    {emoji:'🪑',titulo:'Lanterninha do ano',           valor:maisUltimo[1]+' x último lugar',                            detalhe:maisUltimo[0]+' — cadeira cativa no fim da mesa', holders:tieUlt},
+    {emoji:'🧙',titulo:'Sustentou o Ed',              valor:maisAntecip[1]>0?'R$ '+maisAntecip[1].toFixed(2).replace('.',','):'—', detalhe:maisAntecip[0]+' · o bruxo Ed. agradece 🎩', holders:tieAnt},
   ];
 
   var el=document.getElementById('recordes-content');
@@ -20086,17 +20135,21 @@ function buildRecordes(){
   var valCols=['#fbbf24','#f87171','#ffd700','#fbbf24','#fb923c','#c084fc','#10b981','#94a3b8','#94a3b8','#d946ef'];
   var html='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">';
   itens.forEach(function(it,i){
-    var holderName=(it.detalhe||'').split('—')[0].split('·')[0].trim();
-    var photo=(window.photoFor?window.photoFor(holderName):null)||(window.PLAYER_PHOTOS&&window.PLAYER_PHOTOS[holderName]);
-    var avatarHtml=photo
-      ?'<img src="'+photo+'" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid '+borders[i]+';flex-shrink:0;">'
-      :'<div style="width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:'+valCols[i]+';flex-shrink:0;">'+holderName[0]+'</div>';
+    var hs=(it.holders&&it.holders.length)?it.holders:[{nome:(it.detalhe||'').split('—')[0].split('·')[0].trim(), txt:it.detalhe}];
+    var linhas=hs.map(function(h){
+      var holderName=h.nome||'—';
+      var photo=(window.photoFor?window.photoFor(holderName):null)||(window.PLAYER_PHOTOS&&window.PLAYER_PHOTOS[holderName]);
+      var avatarHtml=photo
+        ?'<img src="'+photo+'" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid '+borders[i]+';flex-shrink:0;">'
+        :'<div style="width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:'+valCols[i]+';flex-shrink:0;">'+holderName[0]+'</div>';
+      return '<div style="display:flex;align-items:center;gap:6px;margin-top:2px;">'+avatarHtml+'<span style="font-size:11px;color:#9fb3d4;font-weight:600;">'+h.txt+'</span></div>';
+    }).join('');
+    var empate=hs.length>1?'<span style="display:inline-block;margin-left:6px;font-size:9px;font-weight:800;letter-spacing:.4px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,0.08);color:'+valCols[i]+';vertical-align:middle;">EMPATE · '+hs.length+'</span>':'';
     html+='<div style="background:linear-gradient(145deg,'+gFroms[i]+',rgba(0,0,0,0));border:1px solid '+borders[i]+';border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:5px;overflow:hidden;">'
       +'<span class="'+anims[i]+'" style="font-size:26px;line-height:1;">'+it.emoji+'</span>'
       +'<div style="font-size:10px;color:#6b82a0;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.3;">'+it.titulo+'</div>'
-      +'<div style="font-size:17px;font-weight:900;color:'+valCols[i]+';">'+it.valor+'</div>'
-      +'<div style="display:flex;align-items:center;gap:6px;margin-top:2px;">'+avatarHtml
-      +'<span style="font-size:11px;color:#9fb3d4;font-weight:600;">'+it.detalhe+'</span></div>'
+      +'<div style="font-size:17px;font-weight:900;color:'+valCols[i]+';">'+it.valor+empate+'</div>'
+      +linhas
       +'</div>';
   });
   html+='</div>';
@@ -22263,8 +22316,8 @@ var TOUR_STEPS = [
     smallTarget: true
   },
   {
-    target: '#card-torneios',
-    titleSel: '#tour-hdr-torneios',
+    target: '#card-hall-da-fama',
+    titleSel: '#hof-abas',
     title: '🎯 Torneios Especiais',
     desc: 'Torneios extras, fora do calendário regular, normalmente feita no nosso QG do Marcolino, regado a churrasco feito pelo Rafa, piscina, sinuca e muito chopp! Os campeões ficam eternizados na história do grupo!',
     pos: 'center',
