@@ -5123,21 +5123,34 @@ window.hofAba=function(k){
   pl.hidden=(k!=='plaza'); to.hidden=(k!=='torneios');
   var bs=document.querySelectorAll('#hof-abas .hof-aba');
   for(var i=0;i<bs.length;i++){ var on=bs[i].getAttribute('data-aba')===k; bs[i].classList.toggle('on',on); bs[i].setAttribute('aria-selected',on?'true':'false'); }
-  if(k==='plaza'&&typeof window.renderHofHistorico==='function') setTimeout(window.renderHofHistorico,30);
+  if(k==='plaza'&&typeof window.hofSub==='function') window.hofSub('medalhas');
 };
 </script>
  <div id="hof-pane-plaza">
 
 
- <!-- Legenda -->
- <div style="display:flex;gap:18px;margin-bottom:18px;padding:10px 14px;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.07);flex-wrap:wrap;">
- <span style="font-size:13px;color:#ccd8ea;display:flex;align-items:center;gap:7px;"><span style="font-size:22px;">🏆</span>Campeão</span>
- <span style="font-size:13px;color:#ccd8ea;display:flex;align-items:center;gap:7px;"><span style="font-size:22px;">🥈</span>Vice</span>
- <span style="font-size:13px;color:#ccd8ea;display:flex;align-items:center;gap:7px;"><span style="font-size:22px;">🥉</span>3º lugar</span>
+ <!-- Sub-abas do Poker do Plaza -->
+ <div id="hof-subabas" role="tablist" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px;">
+  <button type="button" role="tab" data-sub="medalhas" aria-selected="true" onclick="window.hofSub('medalhas')" class="hof-sub on"><i>🏆</i>Medalhas</button>
+  <button type="button" role="tab" data-sub="anos" aria-selected="false" onclick="window.hofSub('anos')" class="hof-sub"><i>📜</i>Ano a ano</button>
+  <button type="button" role="tab" data-sub="mapa" aria-selected="false" onclick="window.hofSub('mapa')" class="hof-sub"><i>🔥</i>Desempenho</button>
  </div>
-
+<style>
+#hof-subabas .hof-sub{display:flex!important;flex-direction:column;align-items:center;gap:3px;min-height:58px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.09)!important;background:rgba(255,255,255,.035)!important;color:#9fb3d4!important;font-weight:800!important;font-size:12px!important;cursor:pointer;padding:8px 4px!important;box-shadow:none!important;white-space:nowrap}
+#hof-subabas .hof-sub i{font-style:normal;font-size:20px;line-height:1}
+#hof-subabas .hof-sub.on{background:rgba(255,215,0,.12)!important;border-color:rgba(255,215,0,.5)!important;color:#ffd700!important}
+</style>
+<script>
+window.hofSub=function(k){
+  var ids={medalhas:'hof-sub-medalhas',anos:'hof-sub-anos',mapa:'hof-sub-mapa'};
+  Object.keys(ids).forEach(function(x){ var el=document.getElementById(ids[x]); if(el) el.hidden=(x!==k); });
+  var bs=document.querySelectorAll('#hof-subabas .hof-sub');
+  for(var i=0;i<bs.length;i++){ var on=bs[i].getAttribute('data-sub')===k; bs[i].classList.toggle('on',on); bs[i].setAttribute('aria-selected',on?'true':'false'); }
+  if(k!=='medalhas'&&typeof window.renderHofHistorico==='function') setTimeout(window.renderHofHistorico,30);
+};
+</script>
  <!-- Jogadores -->
- <div>
+ <div id="hof-sub-medalhas">
  <div style="display:grid;grid-template-columns:56px 1fr;align-items:flex-start;gap:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,180,0,.05));border:1px solid rgba(255,215,0,.3);margin-bottom:10px;">
  <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;border:2.5px solid rgba(255,215,0,.6);flex-shrink:0;background:linear-gradient(145deg,#1a1f3e,#252b52);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#e6edf3;box-shadow:0 4px 14px rgba(0,0,0,.5);" data-player="Israel">
  <span class="hof-init">I</span>
@@ -5213,7 +5226,8 @@ window.hofAba=function(k){
  </div>
 
  <!-- Classificação histórica: pódio animado + mapa de calor -->
- <div id="hof-historico" style="margin-top:22px;">
+ <div id="hof-historico">
+  <div id="hof-sub-anos" hidden>
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
    <span style="font-size:22px;">📜</span>
    <div>
@@ -5222,7 +5236,9 @@ window.hofAba=function(k){
    </div>
   </div>
   <div id="hh-pod"></div>
-  <div style="display:flex;align-items:center;gap:10px;margin:26px 0 10px;">
+  </div>
+  <div id="hof-sub-mapa" hidden>
+  <div style="display:flex;align-items:center;gap:10px;margin:0 0 10px;">
    <span style="font-size:22px;">🔥</span>
    <div>
     <div style="font-weight:900;font-size:16px;color:#e6edf3;letter-spacing:.2px;">Desempenho de cada jogador</div>
@@ -5230,6 +5246,7 @@ window.hofAba=function(k){
    </div>
   </div>
   <div id="hh-mapa"></div>
+  </div>
  </div>
 <style>
 #hof-historico .hh-av{border-radius:50%;object-fit:cover;display:block;background:#1a1f3e;flex:0 0 auto}
@@ -5271,7 +5288,7 @@ window.hofAba=function(k){
 #hof-historico .hh-hm table{border-collapse:separate;border-spacing:3px;font-size:12px}
 #hof-historico .hh-hm th{font-weight:700;font-size:11px;color:#8ea0bd;padding:2px 3px}
 #hof-historico .hh-hm td{width:30px;min-width:30px;height:30px;text-align:center;border-radius:7px;font-weight:800;padding:0}
-#hof-historico .hh-hm td.nm{width:auto;text-align:left;padding-right:6px;color:#e6edf3;font-weight:700;white-space:nowrap;cursor:pointer;background:none;position:sticky;left:0;background:#0d1426;z-index:1}
+#hof-historico .hh-hm td.nm{width:auto;text-align:left;padding-right:6px;color:#e6edf3;font-weight:700;white-space:nowrap;cursor:pointer;background:none;position:sticky;left:0;background:#16130a;box-shadow:6px 0 8px -6px rgba(0,0,0,.6);z-index:1}
 #hof-historico .hh-hm td.nm span{display:inline-flex;align-items:center;gap:6px}
 #hof-historico .hh-hm tr{cursor:pointer}
 #hof-historico .hh-hm tr.sel td.nm{color:#ffd700}
@@ -5282,6 +5299,12 @@ window.hofAba=function(k){
 #hof-historico .hh-kp div{text-align:center;padding:7px 2px;border-radius:10px;background:rgba(255,255,255,.04)}
 #hof-historico .hh-kp b{display:block;font-weight:900;font-size:20px;color:#e6edf3}
 #hof-historico .hh-kp small{font-size:11px;color:#8ea0bd}
+#hof-historico .hh-hm table{width:auto!important;min-width:0!important;table-layout:auto!important;display:table!important}
+#hof-historico .hh-hm th,#hof-historico .hh-hm td{display:table-cell!important;visibility:visible!important}
+#hof-historico .hh-hm td:not(.nm){width:30px!important;min-width:30px!important;max-width:30px!important}
+#hof-historico .hh-yrs button{flex:0 0 auto!important;width:auto!important;min-width:0!important;display:inline-block!important;font-weight:800!important;font-size:14px!important;color:#8ea0bd!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:10px!important;padding:8px 11px!important;min-height:40px!important;box-shadow:none!important;margin:0!important}
+#hof-historico .hh-yrs button.on{color:#111!important;background:#ffd700!important;border-color:#ffd700!important}
+#hof-historico .hh-ctl .hh-play{width:auto!important;flex:0 0 auto!important;font-weight:700!important;font-size:13px!important;border:0!important;border-radius:999px!important;padding:9px 14px!important;background:#3b82f6!important;color:#fff!important;min-height:40px!important;box-shadow:none!important;margin:0!important}
 @media(prefers-reduced-motion:reduce){#hof-historico *{transition:none!important}}
 </style>
 <script>
