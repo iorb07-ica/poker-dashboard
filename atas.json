@@ -1349,5 +1349,42 @@
       "Rafa": "Dois rebuys e zero KOs resumem a odisseia do Rafa: foi eliminado pelo Heron, voltou, foi eliminado pelo Magu, voltou de novo, e finalmente foi liquidado pelo Pedro. Três vidas gastas sem nenhum scalp para mostrar. 5.000 pontos e uma conta de rebuys para refletir.",
       "Magu": "O Magulets fez 3 KOs — Israel, Rafa e o próprio Oscar — e ainda assim terminou em último com 4.800 pontos. Um rebuy, uma sequência destruída por dois full houses no primeiro ato, e uma eliminação pelo Marcus que encerrou tudo antes da hora. Caçador de campeões que não sobreviveu para contar a história."
     }
+  },
+  "WK49": {
+    "titulo": "Rafa Perde a Virgindade e Quase Engole a Mesa Inteira",
+    "subtitulo": "WK49 • 09/dez/2026 • 7 jaguaras presentes, 1 na formatura e 1 economizando fichas em casa",
+    "clima": 9,
+    "intro": "Era uma quarta como outra qualquer no Plaza Mediterrâneo, exceto que não era. Rafa chegou com cheiro de carne assada ainda na roupa e fome de ouro nos olhos. Depois de ter presenteado os jaguaras com um sabadão épico — torneio especial e churrasco incluso —, o homem decidiu que era hora de cobrar o troco em fichas. E cobrou. Com juros. Com correção monetária. Com taxa de administração.\n\nO resultado foi uma carnificina tão sistemática que até os mortos voltaram para morrer de novo. Charles fez 3 rebuys e levou 3 eliminações do próprio Rafa — o homem virou campo de treino pessoal do campeão. Heron foi ainda mais generoso: 5 rebuys, eliminado por quatro mãos diferentes, incluindo duas do próprio Rafa e uma de cada um dos outros sobreviventes, como se a mesa tivesse feito um rodízio solidário de quem batia no Heronzinho primeiro.\n\nRafa encerrou a noite com 9 KOs, 79.300 fichas e 44.690 pontos — recorde absoluto do ano, maior pontuação numa única noite na história do Plaza. Ficou a exatamente um KO de desbloquear a lendária relíquia do Tubarão Branco (10 KOs numa noite) e a uma única mãozinha de desbloquear o Dragão (eliminar todos os jogadores). O Pedro sobreviveu com 15.700 fichas e um flush draw que não completou — se aquela espadinha tivesse caído, o Rafa estava gravado na pedra para sempre.\n\nLá em Copacabana, o Magulets descia até o chão na formatura da Ludmilla enquanto seu vice-campeonato mensal evaporava em tempo real. Cristiano também brilhou pela ausência. Semana que vem é a WK50 — última noite do ano, disputa tripla de mês, trimestre e noite, e a chance de alguém conquistar o Grand Slam. Somente o Heron conseguiu essa relíquia. Com 5 rebuys essa semana, ele tá mais em modo colecionar eliminações do que coletar glórias, mas quem sabe.",
+    "maoTitulo": "O Flush Draw que Salvou o Pedro e Roubou a Lenda do Rafa",
+    "maoDesc": "Rafa tinha flush draw e a broca do 8. Pedro estava com apenas 8.500 fichas — um sopro, um aceno, uma ficha simbólica de resistência. Se uma espadinha qualquer aparecesse no board, Rafa eliminava Pedro, chegava nos 10 KOs, desbloqueava o Tubarão Branco E o Dragão numa tacada só. A espadinha não veio. O universo piscou. Pedro sobreviveu, terminou com 15.700 fichas, garantiu o segundo lugar, e Rafa ficou com 9 KOs e um recorde histórico de pontos — mas sem as relíquias que transformariam essa noite de épica em mitológica. Uma única carta mudaria a história do Plaza. Ela não caiu.",
+    "persJogador": "Rafa",
+    "persArq": "O Dominante",
+    "falas": [
+      {
+        "fala": "Depois de ganhar o torneio especial no sábado e ter assado uma carne sensacional para todos os jaguaras, ele veio decidido a conquistar o seu primeiro ouro. E fez com estilo!",
+        "autor": "Israel"
+      },
+      {
+        "fala": "Ficou a apenas 1 KO de conquistar a relíquia lendária do Tubarão Branco. E quase desbloqueou a relíquia Dragão",
+        "autor": "ficou por uma única mão.\" - Israel"
+      },
+      {
+        "fala": "O Maguletes está numa formatura da Ludmilla, deve estar descendo até o chão agora no Rio de Janeiro. Vai passear em Copacabana enquanto vê o seu vice",
+        "autor": "campeonato ir embora.\" - Israel"
+      },
+      {
+        "fala": "Semana que vem vai ser histórica: a última noite do ano, a noite 50. Somente o Heron conseguiu o Grand Slam até hoje.",
+        "autor": "Israel"
+      }
+    ],
+    "jogadores": {
+      "Rafa": "Zerou o rebuy, fez 9 KOs, quebrou o recorde de pontos da temporada e finalmente perdeu a virgindade do ouro no Plaza — tudo isso depois de assar a carne do sábado como se fosse o último churrasco da humanidade. Ficou a um flush draw de virar lenda absoluta, mas 44.690 pontos e o troféu da noite já bastam para todo mundo dormir mal. Que monstro. Recorde de pontos anual isolado!",
+      "Pedro": "Dois rebuys, 2 KOs e uma sobrevivência heroica com 15.700 fichas graças a um board sem espadinha que salvou sua pele — literalmente. Pedroca saiu com o vice, consolidou a vice-liderança anual e ainda vai dormir sabendo que o Magulets está dançando em Copacabana enquanto o trimestre escorrega. Vida boa.",
+      "Israel": "Grey Galináceo chegou sem rebuy, fez 2 KOs e ainda arrumou tempo para narrar a noite inteira como cronista oficial extraoficial. Terminou em terceiro, foi eliminado pelo Pedro numa virada digna de roteiro, e ainda assim saiu com 16.200 pontos e a liderança anual bem guardada. O galinheiro continua de pé. É Hexaaaa! Ninguém tira mais seu título!",
+      "Heron": "Cinco rebuys. CINCO. Foi eliminado por Israel, Marcus, Oscar, Rafa e Pedro — praticamente todo mundo da mesa tirou um número com ele como se fosse senha de banco. Zero KOs, 6.500 pontos e uma conta no rebuy que faz doer a carteira só de olhar. Heron, semana que vem é Grand Slam ou bust.",
+      "Oscar": "Papito fez 3 KOs com apenas 1 rebuy, o que tecnicamente o torna o jogador mais eficiente em custo-benefício de eliminações da noite. Claro que foi eliminado pelo Rafa duas vezes, mas ninguém precisa ficar lembrando disso. 10.800 pontos e quinto lugar — resultado honesto para uma noite dominada por um homem com cheiro de churrasco nos olhos.",
+      "Charles": "Charlito fez 3 rebuys e levou 3 eliminações do Rafa — tornou-se o campo de treino pessoal do campeão da noite, uma espécie de sparring voluntário e recorrente. Zero KOs, 5.500 pontos e o sexto lugar: uma noite para ser esquecida rapidamente, de preferência antes da WK50.",
+      "Marcus": "Marcolino entrou com 1 rebuy, fez 1 KO e terminou em sétimo com 6.600 pontos — uma noite discreta, quase fantasmagórica, temperada por uma eliminação via Rafa que encerrou a história sem alarde. Pelo menos ele eliminou alguém antes de sumir. Mérito."
+    }
   }
 }
