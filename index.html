@@ -35,6 +35,18 @@ window.plazaWksTri = function(ano){ var f=window.plazaFimMeses(ano), o={}; for(v
 window.plazaFimTri = function(ano){ var f=window.plazaFimMeses(ano); return {1:f[3],2:f[6],3:f[9],4:f[12]}; };
 /* Chave de comparação de fontes: ano e semana juntos (WK1/2027 > WK50/2026). */
 window.plazaChave = function(arr){ var m=0; (arr||[]).forEach(function(r){ var k=(+r.ano||0)*100+(+r.wk||0); if(k>m) m=k; }); return m; };
+/* Fortaleza: true se existe um período fechado em que o jogador jogou e nunca terminou em último
+   numa noite (último = posição igual ao número de presentes naquela noite). */
+window.plazaFortaleza = function(ledger, jogador, periodos, campo){
+  return periodos.some(function(p){
+    var minhas = ledger.filter(function(r){ return r.jogador===jogador && +r[campo]===+p && !+r.faltou && +r.posicao>0; });
+    if(!minhas.length) return false;
+    return !minhas.some(function(r){
+      var n = ledger.filter(function(x){ return +x.wk===+r.wk && +x.ano===+r.ano && !+x.faltou; }).length;
+      return +r.posicao===n;
+    });
+  });
+};
 /* Mês de referência = mês da última semana lançada (não a data do dia). */
 window.plazaAtualizarAno = function(){ try{ var a=window.plazaAnoAtual(); document.querySelectorAll('.plaza-ano-atual').forEach(function(e){ e.textContent=a; }); document.title='Poker do Plaza - Dashboard '+a; }catch(e){} };
 document.addEventListener('DOMContentLoaded', function(){ window.plazaAtualizarAno(); setTimeout(window.plazaAtualizarAno, 3000); setTimeout(window.plazaAtualizarAno, 8000); });
@@ -17771,7 +17783,7 @@ window.calcularBrasoesJogador = function(jogadorNome) {
     var minhas=playerRows.filter(function(r){ return +r.mes===m; });
     if(minhas.some(function(r){ return fv(r.posicao)===nJogs; })) fortF=false;
   });
-  var fortalezaF = mesesFechadosJogados.length>0&&fortF;
+  var fortalezaF = window.plazaFortaleza(ledger, jogadorNome, mesesFechadosJogados, 'mes'); // um mês fechado sem nenhum último lugar
   var geloVivoF = playerRows.some(function(r){ return fv(r.posicao)<=3&&fv(r.rebuys)===0; });
   var ceifador=false;
   mesesFechadosJogados.forEach(function(m){
@@ -17800,7 +17812,7 @@ window.calcularBrasoesJogador = function(jogadorNome) {
       if(minhaNoite.some(function(r){return fv(r.posicao)===nJogsNoite;})) fortC=false;
     });
   });
-  var fortalezaC = trimestresFechados.length>0&&fortC;
+  var fortalezaC = window.plazaFortaleza(ledger, jogadorNome, trimestresFechados, 'trimestre'); // um trimestre fechado sem nenhum último lugar
   var mesesCampeaoKO=0;
   mesesFechadosJogados.forEach(function(m){
     var kos={};
@@ -18160,7 +18172,7 @@ window.abrirPerfil = function(jogadorNome){
         if(minhaNoite.some(function(r){return+r.posicao===nJogsNoite;})) fortF = false;
       });
     });
-    var fortalezaF = mesesFechadosJogados.length > 0 && fortF;
+    var fortalezaF = window.plazaFortaleza(ledger, jogadorNome, mesesFechadosJogados, 'mes'); // um mês fechado sem nenhum último lugar
 
     
     var geloVivoF = playerRows.some(function(r){ return +r.posicao<=3 && (+r.rebuys||0)===0; });
@@ -18220,7 +18232,7 @@ window.abrirPerfil = function(jogadorNome){
       var minhas = playerRows.filter(function(r){ return +r.trimestre===t; });
       if(minhas.some(function(r){ return +r.posicao===nJogs; })) fortC = false;
     });
-    var fortalezaC = trimestresFechados.length > 0 && fortC;
+    var fortalezaC = window.plazaFortaleza(ledger, jogadorNome, trimestresFechados, 'trimestre'); // um trimestre fechado sem nenhum último lugar
 
     
     var mesesCampeaoKO = 0;
