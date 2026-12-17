@@ -4,9 +4,42 @@
 <head>
 <meta charset="utf-8"/>
 <!-- Stub antecipado: garante que iniciarTour nunca seja undefined antes do tour carregar -->
-<script>window.PLAZA_FIM_ANO={2026:50}; /* última WK de cada temporada: WK50 fechou dez, T4 e o ano de 2026 */
-/* Mês de referência = mês da última semana lançada (não a data do dia). Até a WK1 de 2027 ser lançada, o dashboard abre em dezembro/2026. */
-window.plazaRefMes=function(){var L=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);var b=null;L.forEach(function(r){if(!b||+r.ano>+b.ano||(+r.ano===+b.ano&&+r.wk>+b.wk))b=r;});return b?{ano:+b.ano,mes:+b.mes,wk:+b.wk}:null;};</script>
+<script>
+/* ══ TEMPORADAS DO POKER DO PLAZA ══════════════════════════════════════
+   Cada ano é uma temporada. Para um ano novo, basta acrescentar a linha dele aqui
+   (e a mesma no admin.html). fimMeses[m] = última WK do mês m (índice 0 = 0).
+   ══════════════════════════════════════════════════════════════════════ */
+window.PLAZA_TEMPORADAS = {
+  2026: { fim:50, fimMeses:[0,4,8,12,17,21,25,30,34,39,43,47,50],
+          jogadores:['Charles','Cristiano','Heron','Israel','Magu','Marcus','Oscar','Pedro','Rafa'],
+          extrasMes:{1:4}, extrasTri:{1:4}, extrasAno:4, koExcecoes:{1:['Rafa']} },
+  2027: { inicio:'2027-01-06', fim:51, fimMeses:[0,4,8,13,17,21,26,30,34,39,43,47,51],
+          jogadores:['Charles','Filipe','Heron','Israel','Magu','Marcus','Oscar','Pedro','Rafa'],
+          extrasMes:{}, extrasTri:{}, extrasAno:0, koExcecoes:{} }
+};
+window.PLAZA_FIM_ANO = {};
+Object.keys(window.PLAZA_TEMPORADAS).forEach(function(a){ window.PLAZA_FIM_ANO[a] = window.PLAZA_TEMPORADAS[a].fim; });
+window.plazaLedger = function(){ return (window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]); };
+/* Temporada atual = maior ano lançado no ledger */
+window.plazaAnoAtual = function(L){ L=L||window.plazaLedger(); var a=0; for(var i=0;i<L.length;i++){ var x=+L[i].ano||0; if(x>a) a=x; } return a||new Date().getFullYear(); };
+window.plazaTemp = function(ano){
+  ano = +ano || window.plazaAnoAtual();
+  var t = window.PLAZA_TEMPORADAS[ano];
+  if(t) return t;
+  return { fim:52, fimMeses:[0,4,8,13,17,21,26,30,35,39,43,48,52], jogadores:[], extrasMes:{}, extrasTri:{}, extrasAno:0, koExcecoes:{} };
+};
+window.plazaFimMeses = function(ano){ return window.plazaTemp(ano).fimMeses.slice(); };
+window.plazaFimMesMap = function(ano){ var f=window.plazaFimMeses(ano), o={}; for(var m=1;m<=12;m++) o[m]=f[m]; return o; };
+window.plazaWksMes = function(ano){ var f=window.plazaFimMeses(ano), o={}; for(var m=1;m<=12;m++){ o[m]=[]; for(var w=f[m-1]+1; w<=f[m]; w++) o[m].push(w); } return o; };
+window.plazaWksTri = function(ano){ var f=window.plazaFimMeses(ano), o={}; for(var t=1;t<=4;t++){ o[t]=[]; for(var w=f[t*3-3]+1; w<=f[t*3]; w++) o[t].push(w); } return o; };
+window.plazaFimTri = function(ano){ var f=window.plazaFimMeses(ano); return {1:f[3],2:f[6],3:f[9],4:f[12]}; };
+/* Chave de comparação de fontes: ano e semana juntos (WK1/2027 > WK50/2026). */
+window.plazaChave = function(arr){ var m=0; (arr||[]).forEach(function(r){ var k=(+r.ano||0)*100+(+r.wk||0); if(k>m) m=k; }); return m; };
+/* Mês de referência = mês da última semana lançada (não a data do dia). */
+window.plazaAtualizarAno = function(){ try{ var a=window.plazaAnoAtual(); document.querySelectorAll('.plaza-ano-atual').forEach(function(e){ e.textContent=a; }); document.title='Poker do Plaza - Dashboard '+a; }catch(e){} };
+document.addEventListener('DOMContentLoaded', function(){ window.plazaAtualizarAno(); setTimeout(window.plazaAtualizarAno, 3000); setTimeout(window.plazaAtualizarAno, 8000); });
+window.plazaRefMes = function(){ var L=window.plazaLedger(); var b=null; L.forEach(function(r){ if(!b||+r.ano>+b.ano||(+r.ano===+b.ano&&+r.wk>+b.wk)) b=r; }); return b?{ano:+b.ano,mes:+b.mes,wk:+b.wk}:null; };
+</script>
 <script>window.iniciarTour=function(){if(typeof window.renderStep==='function'){renderStep(0);}else{setTimeout(function(){if(typeof window.renderStep==='function')renderStep(0);else if(typeof window._tourReady==='function')window._tourReady();},400);}};</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://ntfy.sh https://api.anthropic.com; font-src 'self' data:;"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" name="viewport"/>
@@ -2616,7 +2649,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <div style="font-size:16px;font-weight:800;color:#e6edf3;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">Poker do Plaza</div>
     <div id="status-dot" title="Status de atualização" style="flex-shrink:0;"><span class="dot-core"></span><span class="dot-ring"></span></div>
   </div>
-  <div style="font-size:11px;color:#4a9ef5;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;">Dashboard 2026</div>
+  <div style="font-size:11px;color:#4a9ef5;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;">Dashboard <span class="plaza-ano-atual">2026</span></div>
  </div>
 </div>
 <!-- Botões + dot de status -->
@@ -2769,7 +2802,7 @@ body.mobile-mode #libwarn { display: none !important; }
  <div style="width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0;"><img src="data:image/png;base64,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" style="width:48px;height:48px;display:block;border-radius:50%;"/></div>
  <div style="display:flex;flex-direction:column;gap:1px;">
  <span style="color:#e6edf3;font-size:17px;font-weight:800;letter-spacing:0.1px;line-height:1.2;white-space:nowrap;">Poker do Plaza</span><span id="status-dot-mobile" style="display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;flex-shrink:0;margin-left:6px;position:relative;vertical-align:middle;"><span class="dot-core" style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:block;position:relative;z-index:1;"></span><span class="dot-ring" style="position:absolute;inset:-2px;border-radius:50%;border:2px solid #22c55e;opacity:0;animation:dot-ping 1.8s cubic-bezier(0,0,0.2,1) infinite;"></span></span>
- <span style="color:#4a9ef5;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.3;white-space:nowrap;">Dashboard 2026</span>
+ <span style="color:#4a9ef5;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.3;white-space:nowrap;">Dashboard <span class="plaza-ano-atual">2026</span></span>
  </div>
  </div>
  <div style="display:flex;align-items:center;gap:8px;margin-left:auto;align-self:center;">
@@ -3365,7 +3398,7 @@ body.mobile-mode #libwarn { display: none !important; }
     var wks = Array.from(new Set(raw.map(function(r){ return +r.wk; }))).filter(Boolean).sort(function(a,b){return a-b;});
     var p = {}, acum = 0;
     // Extras de jogadores convidados (ex: Ezra) adicionados na primeira WK
-    var extrasAno = (typeof ENTRADAS_EXTRAS_ANO !== 'undefined' && ENTRADAS_EXTRAS_ANO[2026]) || 0;
+    var extrasAno = (window.plazaTemp().extrasAno || 0);
     var extrasAdicionados = false;
     wks.forEach(function(wk){
       var ent = raw.filter(function(r){ return +r.wk===wk; })
@@ -3559,8 +3592,8 @@ body.mobile-mode #libwarn { display: none !important; }
   var PLAYERS=['Israel','Magu','Heron','Charles','Oscar','Pedro','Cristiano','Marcus','Rafa'];
   var PERC=[0.40,0.30,0.15,0.10,0.05];
   var MES_NOMES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  var MES_WKS={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]};
-  var R_MES=3, R_TRI=2, EXTRAS_MES={1:4}, EXTRAS_TRI={1:4};
+  var MES_WKS=window.plazaWksMes();
+  var R_MES=3, R_TRI=2;
 
   function getAvatarUrl(n){ return (window.photoFor && window.photoFor(n)) || 'https://github.com/iorb07-ica/poker-dashboard/blob/main/avatars/'+n.toLowerCase()+'.jpg?raw=true'; }
   var INITIALS={Israel:'Is',Magu:'Ma',Heron:'He',Charles:'Ch',Oscar:'Os',Pedro:'Pe',Cristiano:'Cr',Marcus:'Mr',Rafa:'Ra'};
@@ -3650,8 +3683,8 @@ window._updateDashboardStatus = function(){
 };
 
 window._updatePeriodProgress = function(mes, triWK, anoWK){
-  var WK_MES={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]};
-  var WK_TRI={1:[1,2,3,4,5,6,7,8,9,10,11,12],2:[13,14,15,16,17,18,19,20,21,22,23,24,25],3:[26,27,28,29,30,31,32,33,34,35,36,37,38,39],4:[40,41,42,43,44,45,46,47,48,49,50]};
+  var WK_MES=window.plazaWksMes();
+  var WK_TRI=window.plazaWksTri();
   var raw=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
   var maxWKGlobal=raw.length?Math.max.apply(null,raw.map(function(r){return+r.wk||0;})):0;
 
@@ -3684,8 +3717,8 @@ window._updatePeriodProgress = function(mes, triWK, anoWK){
 /* ── Badge mês fechado + coroa ─────────────────────────────── */
 
 window._updateTriBadge = function(tri){
-  var WK_TRI={1:[1,2,3,4,5,6,7,8,9,10,11,12],2:[13,14,15,16,17,18,19,20,21,22,23,24,25],3:[26,27,28,29,30,31,32,33,34,35,36,37,38,39],4:[40,41,42,43,44,45,46,47,48,49,50]};
-  var FIM_TRI={1:12,2:25,3:39,4:50};
+  var WK_TRI=window.plazaWksTri();
+  var FIM_TRI=window.plazaFimTri();
   var raw=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
   var maxWKG=raw.length?Math.max.apply(null,raw.map(function(r){return+r.wk||0;})):0;
   var fechadoTri=FIM_TRI[+tri]>0&&maxWKG>=FIM_TRI[+tri];
@@ -3701,7 +3734,7 @@ window._updateTriBadge = function(tri){
   }
 };
 window._updateMesBadge = function(mes, wkMax){
-  var FIM_MESES=[0,4,8,12,17,21,25,30,34,39,43,47,50];
+  var FIM_MESES=window.plazaFimMeses();
   var maxWKG = wkMax || (window.RAW&&window.RAW.length ? Math.max.apply(null,window.RAW.map(function(r){return+r.wk||0;})) : 0);
   var fechado = FIM_MESES[+mes]>0 && maxWKG>=FIM_MESES[+mes];
   // Atualizar badge
@@ -3711,7 +3744,7 @@ window._updateMesBadge = function(mes, wkMax){
   var _wksMesBadge=Array.from(new Set(_rawBadge.filter(function(r){return+r.mes===+mes;}).map(function(r){return+r.wk||0;}))).sort(function(a,b){return a-b;});
   var jogadasB=_wksMesBadge.filter(function(w){return w<=maxWKG2;}).length;
   // Total esperado: todas as wks do mês no ledger (inclui futuras se cadastradas) ou mapa de fallback
-  var WK_MES_B={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]};
+  var WK_MES_B=window.plazaWksMes();
   var _mapTotal=(WK_MES_B[+mes]||[]).length||4;
   var totalB=Math.max(_wksMesBadge.length, _mapTotal);
   var progStr = totalB>0 ? ' · '+jogadasB+'/'+totalB : '';
@@ -3817,7 +3850,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     var ledger = window.DATA&&window.DATA.ledger ? window.DATA.ledger : [];
     var entradas = 0;
     ledger.filter(function(r){ return +r.trimestre===tri && +r.wk<=wkMax; }).forEach(function(r){ entradas += (+r.buyin||0)+(+r.rebuys||0); });
-    var extras = (typeof EXTRAS_TRI!=='undefined' && EXTRAS_TRI[tri]) || 0;
+    var extras = ((window.plazaTemp().extrasTri||{})[tri] || 0);
     return Math.round((entradas + extras) * R_TRI * 100) / 100;
   }
   window.getPotTriFiltrado = getPotTriFiltrado;
@@ -3841,7 +3874,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     ledger.filter(function(r){ return wksMes.indexOf(+r.wk)>=0 && !+r.faltou; }).forEach(function(r){
       entradas += (+r.buyin||0)+(+r.rebuys||0);
     });
-    return (entradas + (EXTRAS_MES[mes]||0)) * R_MES;
+    return (entradas + ((window.plazaTemp().extrasMes||{})[mes]||0)) * R_MES;
   }
 
   function getPotTri(wkMax){
@@ -3850,7 +3883,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     ledger.filter(function(r){ return +r.wk<=wkMax && !+r.faltou; }).forEach(function(r){
       entradas += (+r.buyin||0)+(+r.rebuys||0);
     });
-    return (entradas + (EXTRAS_TRI[1]||0)) * R_TRI;
+    return (entradas + ((window.plazaTemp().extrasTri||{})[1]||0)) * R_TRI;
   }
 
   function updatePrizes(prizesId, ruleId, ranking, pot){
@@ -3875,7 +3908,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     var labelsDiv = document.getElementById('mt-mes-slider-labels');
     var slider = document.getElementById('mt-mes-slider');
     if(!labelsDiv || !slider) return;
-    var wkMap = {1:[1,2,3,4], 2:[5,6,7,8], 3:[9,10,11,12], 4:[13,14,15,16,17], 5:[18,19,20,21], 6:[22,23,24,25], 7:[26,27,28,29,30], 8:[31,32,33,34], 9:[35,36,37,38,39], 10:[40,41,42,43], 11:[44,45,46,47], 12:[48,49,50]};
+    var wkMap = window.plazaWksMes();
     // Usar WKs reais do ledger — limita o max à última semana jogada
     var _ledMesL=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
     var _wksReaisL=Array.from(new Set(_ledMesL.filter(function(r){return+r.mes===+mes;}).map(function(r){return+r.wk||0;}))).filter(Boolean).sort(function(a,b){return a-b;});
@@ -3915,7 +3948,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     mtMesCur = mes;
     var _ledR=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
     var _wksReal=Array.from(new Set(_ledR.filter(function(r){return+r.mes===mes;}).map(function(r){return+r.wk||0;}))).sort(function(a,b){return a-b;});
-    var wkMap = {1:4, 2:8, 3:12, 4:17, 5:21, 6:26, 7:30, 8:34, 9:39, 10:43, 11:47, 12:50};
+    var wkMap = window.plazaFimMesMap();
     var maxWk = _wksReal.length ? _wksReal[_wksReal.length-1] : (wkMap[mes]||11);
     mtMesCurWK = maxWk;
     var slider = document.getElementById('mt-mes-slider');
@@ -3942,7 +3975,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
       // Usar WKs reais do ledger para o mês atual
       var _ledMes=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
       var allWks=Array.from(new Set(_ledMes.filter(function(r){return+r.mes===mtMesCur;}).map(function(r){return+r.wk||0;}))).sort(function(a,b){return a-b;});
-      if(!allWks.length){ var wkMap={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]}; allWks=(wkMap[mtMesCur]||[1]); }
+      if(!allWks.length){ var wkMap=window.plazaWksMes(); allWks=(wkMap[mtMesCur]||[1]); }
       var maxWk = allWks[allWks.length-1];
       var startWk = (mtMesCurWK >= maxWk) ? allWks[0]-1 : mtMesCurWK;
       var curWkIdx = allWks.indexOf(startWk);
@@ -4031,8 +4064,8 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
   var PLAYERS=['Israel','Magu','Heron','Charles','Oscar','Pedro','Cristiano','Marcus','Rafa'];
   var PERC=[0.40,0.30,0.15,0.10,0.05];
   var MES_NOMES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  var MES_WKS={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]};
-  var R_MES=3, R_TRI=2, EXTRAS_MES={1:4}, EXTRAS_TRI={1:4};
+  var MES_WKS=window.plazaWksMes();
+  var R_MES=3, R_TRI=2;
 
   function getAvatarUrl(n){ return (window.photoFor && window.photoFor(n)) || 'https://github.com/iorb07-ica/poker-dashboard/blob/main/avatars/'+n.toLowerCase()+'.jpg?raw=true'; }
   var INITIALS={Israel:'Is',Magu:'Ma',Heron:'He',Charles:'Ch',Oscar:'Os',Pedro:'Pe',Cristiano:'Cr',Marcus:'Mr',Rafa:'Ra'};
@@ -4139,7 +4172,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     ledger.filter(function(r){ return wksMes.indexOf(+r.wk)>=0 && !+r.faltou; }).forEach(function(r){
       entradas += (+r.buyin||0)+(+r.rebuys||0);
     });
-    return (entradas + (EXTRAS_MES[mes]||0)) * R_MES;
+    return (entradas + ((window.plazaTemp().extrasMes||{})[mes]||0)) * R_MES;
   }
 
   function getPotTri(wkMax){
@@ -4148,7 +4181,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     ledger.filter(function(r){ return +r.wk<=wkMax && !+r.faltou; }).forEach(function(r){
       entradas += (+r.buyin||0)+(+r.rebuys||0);
     });
-    return (entradas + (EXTRAS_TRI[1]||0)) * R_TRI;
+    return (entradas + ((window.plazaTemp().extrasTri||{})[1]||0)) * R_TRI;
   }
 
   function updatePrizes(prizesId, ruleId, ranking, pot){
@@ -4173,7 +4206,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     var labelsDiv = document.getElementById('mt-mes-slider-labels');
     var slider = document.getElementById('mt-mes-slider');
     if(!labelsDiv || !slider) return;
-    var wkMap = {1:[1,2,3,4], 2:[5,6,7,8], 3:[9,10,11,12], 4:[13,14,15,16,17], 5:[18,19,20,21], 6:[22,23,24,25], 7:[26,27,28,29,30], 8:[31,32,33,34], 9:[35,36,37,38,39], 10:[40,41,42,43], 11:[44,45,46,47], 12:[48,49,50]};
+    var wkMap = window.plazaWksMes();
     // Usar WKs reais do ledger — limita o max à última semana jogada
     var _ledMesL=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
     var _wksReaisL=Array.from(new Set(_ledMesL.filter(function(r){return+r.mes===+mes;}).map(function(r){return+r.wk||0;}))).filter(Boolean).sort(function(a,b){return a-b;});
@@ -4212,7 +4245,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     mtMesCur = mes;
     var _ledR=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
     var _wksReal=Array.from(new Set(_ledR.filter(function(r){return+r.mes===mes;}).map(function(r){return+r.wk||0;}))).sort(function(a,b){return a-b;});
-    var wkMap = {1:4, 2:8, 3:12, 4:17, 5:21, 6:26, 7:30, 8:34, 9:39, 10:43, 11:47, 12:50};
+    var wkMap = window.plazaFimMesMap();
     var maxWk = _wksReal.length ? _wksReal[_wksReal.length-1] : (wkMap[mes]||11);
     mtMesCurWK = maxWk;
     var slider = document.getElementById('mt-mes-slider');
@@ -4239,7 +4272,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
       // Usar WKs reais do ledger para o mês atual
       var _ledMes=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
       var allWks=Array.from(new Set(_ledMes.filter(function(r){return+r.mes===mtMesCur;}).map(function(r){return+r.wk||0;}))).sort(function(a,b){return a-b;});
-      if(!allWks.length){ var wkMap={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]}; allWks=(wkMap[mtMesCur]||[1]); }
+      if(!allWks.length){ var wkMap=window.plazaWksMes(); allWks=(wkMap[mtMesCur]||[1]); }
       var maxWk = allWks[allWks.length-1];
       var startWk = (mtMesCurWK >= maxWk) ? allWks[0]-1 : mtMesCurWK;
       var curWkIdx = allWks.indexOf(startWk);
@@ -4359,7 +4392,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     if(_sliderAno){ _sliderAno.max = _maxWK; _sliderAno.value = _maxWK; }
     // Renderizar com dados atuais
     var rMes = getRankingMes(_mesAtual, _maxWK);
-    var _wkMesMapI={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]};
+    var _wkMesMapI=window.plazaWksMes();
     var _wksMesI=_wkMesMapI[_mesAtual]||[]; var _prevWkMesI=_wksMesI.indexOf(_maxWK)>0?_wksMesI[_wksMesI.indexOf(_maxWK)-1]:null;
     var _prevRkMesI=_prevWkMesI?getRankingMes(_mesAtual,_prevWkMesI):[];
     window.renderRows('mt-mes', rMes, getPotMes(_mesAtual, _maxWK), false, _prevRkMesI);
@@ -4815,7 +4848,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
  <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2a1a0a,rgba(201,162,39,0.25));display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(201,162,39,0.4);">⭐</div>
  <div>
  <div style="font-size:16px;font-weight:800;color:#e6edf3;letter-spacing:.1px;">Recordes do Plaza</div>
- <div style="font-size:12px;color:#6b82a0;margin-top:2px;">Maiores feitos da história — Poker Series 2026</div>
+ <div style="font-size:12px;color:#6b82a0;margin-top:2px;">Maiores feitos da história — Poker Series <span class="plaza-ano-atual">2026</span></div>
  </div>
  </div>
  <span id="recordes-arrow" style="color:#4a6080;font-size:18px;transition:transform .25s;">▼</span>
@@ -9121,7 +9154,7 @@ function calcularTodasReliquias(){
       })();
       // Grand Slam: ganhou semana + mês + trimestre na última WK do trimestre
       var grandSlam = (function(){
-        var FIM_GS=[0,4,8,12,17,21,25,30,34,39,43,47,50];
+        var FIM_GS=window.plazaFimMeses();
         var found=false;
         tris.forEach(function(t){
           if(!triFechado(t)) return;
@@ -9502,7 +9535,7 @@ prevRowsMini.forEach((r,i)=>{ prevPosMapMini[r.jogador]=i+1; });
 
 // ── MÊS: badge de encerrado + coroa no campeão ───────────────────────────
 if(per==='mes'){
-  const FIM_MESES=[0,4,8,12,17,21,25,30,34,39,43,47,50];
+  const FIM_MESES=window.plazaFimMeses();
   const maxWKGlobal = RAW.length ? Math.max(...RAW.map(r=>+r.wk||0)) : 0;
   const mesFechado = FIM_MESES[+val]>0 && maxWKGlobal>=FIM_MESES[+val];
   // Atualizar badge no header do card
@@ -13628,6 +13661,7 @@ setTimeout(fit, 500); // uma vez ao carregar
 
   function buildPAYOUTSfrom(rows){
   if (!rows || !rows.length) return null;
+  try{ var _anoP = window.plazaAnoAtual(rows); rows = rows.filter(function(r){ return +r.ano===_anoP; }); }catch(e){}
   var weekly={}, monthly={}, quarterly={};
   function push(map, key, row){ (map[key]||(map[key]=[])).push(row); }
   rows.forEach(function(r){
@@ -13712,7 +13746,18 @@ setTimeout(fit, 500); // uma vez ao carregar
   }, 300);
 
   
+  // Refaz a linha de prêmios dos 3 cards com os dados atuais (chamado depois que os dados carregam)
+  window.plazaRefazerLegendas = function(){
+    try{
+      var _rw=getRAW(); if(_rw){ var _c=buildPAYOUTSfrom(_rw); if(_c) window.PAYOUTS=_c; }
+      var wkSel=document.getElementById('mini-wk'), mSel=document.getElementById('mini-mes'), tSel=document.getElementById('mini-tri');
+      if (wkSel) fillLegend('semana', wkSel.value);
+      if (mSel)  fillLegend('mes', mSel.value);
+      if (tSel)  fillLegend('trimestre', tSel.value);
+    }catch(e){}
+  };
   document.addEventListener('change', function(ev){
+    try{ var _rw=getRAW(); if(_rw){ var _c=buildPAYOUTSfrom(_rw); if(_c) window.PAYOUTS=_c; } }catch(e){}
     if (!window.PAYOUTS) return;
     var el = ev.target;
     if (el && el.id==='mini-wk'){ fillLegend('semana', el.value); }
@@ -15145,7 +15190,8 @@ window.salvarHTML = function(){
     if(!Array.isArray(raw) || raw.length === 0) return;
     
     var currentRaw = window.RAW || (window.DATA && window.DATA.ledger) || [];
-    if(currentRaw.length >= raw.length) return;
+    var _kc = window.plazaChave(currentRaw), _kb = window.plazaChave(raw);
+    if(_kc > _kb || (_kc === _kb && currentRaw.length >= raw.length)) return;
     window.RAW = raw;
     window._localStorageRaw = raw; 
     if(!window.DATA) window.DATA = {ledger:[], podios:[]};
@@ -15308,11 +15354,8 @@ window.ghCarregarDados = function(){
           if(backup) backupRaw = JSON.parse(backup);
         }
 
-        function wkMax(arr){
-          return (Array.isArray(arr) && arr.length)
-            ? Math.max.apply(null, arr.map(function(r){ return +r.wk||0; }).filter(Boolean))
-            : 0;
-        }
+        // ano*100+wk: uma semana de ano novo vale mais que a última do ano anterior
+        function wkMax(arr){ return window.plazaChave(arr); }
 
         var fontes = [
           { nome:'GitHub', data: ledgerFinal },
@@ -15348,6 +15391,7 @@ window.ghCarregarDados = function(){
       if(!window.DATA.eliminacoes) window.DATA.eliminacoes = _eliBackup;
       window.DATA.ledger = ledgerFinal;
       window.RAW  = ledgerFinal;
+      try{ RAW = ledgerFinal; }catch(e){}   // a variável RAW dos gráficos também usa a fonte escolhida
       try{
         var _jMensal = dados.mensal || [];
         MENSAL = (_jMensal.length >= _mensalBackup.length) ? _jMensal : _mensalBackup;
@@ -15383,6 +15427,7 @@ window.ghCarregarDados = function(){
       if(window.DATA && window.DATA.ledger && window.DATA.ledger.length){
         try{
           window.RAW = window.DATA.ledger;
+          try{ RAW = window.DATA.ledger; }catch(e2){}
           try{ if(window.DATA.mensal)    MENSAL    = window.DATA.mensal;    }catch(e2){}
           try{ if(window.DATA.trimestre) TRIMESTRE = window.DATA.trimestre; }catch(e2){}
           try{ if(window.DATA.anual)     ANUAL     = window.DATA.anual;     }catch(e2){}
@@ -15427,9 +15472,9 @@ window.ghSalvarDados = function(){
     var localBackup = null;
     try{ var b = localStorage.getItem('plaza_raw_backup'); if(b) localBackup = JSON.parse(b); }catch(e){}
     
-    var maxWkGH = ghLedger.length ? Math.max.apply(null, ghLedger.map(function(r){ return +r.wk||0; })) : 0;
-    var maxWkLocal = (localBackup && localBackup.length) ? Math.max.apply(null, localBackup.map(function(r){ return +r.wk||0; })) : 0;
-    var maxWkRAW = (window.RAW && window.RAW.length) ? Math.max.apply(null, window.RAW.map(function(r){ return +r.wk||0; })) : 0;
+    var maxWkGH = window.plazaChave(ghLedger);
+    var maxWkLocal = window.plazaChave(localBackup);
+    var maxWkRAW = window.plazaChave(window.RAW);
     
     
     var bestRaw = window.RAW || [];
@@ -16196,9 +16241,9 @@ window.addEventListener('load', function(){
   
   
   
-  var ENTRADAS_EXTRAS_MES = {1: 4}; 
-  var ENTRADAS_EXTRAS_TRI = {1: 4}; 
-  var ENTRADAS_EXTRAS_ANO = {2026: 4}; 
+  // Extras por temporada: ver window.PLAZA_TEMPORADAS
+  var ENTRADAS_EXTRAS_ANO = {};
+  Object.keys(window.PLAZA_TEMPORADAS||{}).forEach(function(a){ ENTRADAS_EXTRAS_ANO[a] = window.PLAZA_TEMPORADAS[a].extrasAno||0; });
 
   window.PREMIO_ENGINE = (function(){
     var R_MES = 3, R_TRI = 2, R_ANO = 2;
@@ -16206,12 +16251,13 @@ window.addEventListener('load', function(){
     var TAXA_KO = 5;
 
     function calcMes(ledger, mes){
-      var rows   = ledger.filter(function(r){ return +r.mes===mes; });
+      var ANO = window.plazaAnoAtual(ledger), T = window.plazaTemp(ANO);
+      var rows   = ledger.filter(function(r){ return +r.mes===mes && +r.ano===ANO; });
       if(!rows.length) return null;
       var jogs   = Array.from(new Set(rows.map(function(r){return r.jogador;})));
 
       var entradas = rows.reduce(function(s,r){ return s+(+r.buyin||0)+(+r.rebuys||0); }, 0);
-      var extras = (typeof ENTRADAS_EXTRAS_MES!=='undefined' && ENTRADAS_EXTRAS_MES[mes]) || 0;
+      var extras = (T.extrasMes||{})[mes] || 0;
       var pot    = r2((entradas + extras) * R_MES);
 
       
@@ -16236,8 +16282,8 @@ window.addEventListener('load', function(){
       var venc   = Object.keys(kos).filter(function(j){ return kos[j]===maxKO && maxKO>0; });
       // KO sempre usa TODOS os 9 jogadores como base, independente de ter jogado ou nao
       // Excecoes por mes: jogadores que nao sao cobrados (ex: internacao)
-      var KO_EXCECOES = {1: ['Rafa']}; // Janeiro: Rafa internado, nao cobrado
-      var TODOS_JOGADORES = ['Charles','Cristiano','Heron','Israel','Magu','Marcus','Oscar','Pedro','Rafa'];
+      var KO_EXCECOES = T.koExcecoes || {}; // por temporada (2026: Rafa internado em janeiro)
+      var TODOS_JOGADORES = (T.jogadores && T.jogadores.length) ? T.jogadores : jogs;
       var excMes = KO_EXCECOES[mes] || [];
       var perd = TODOS_JOGADORES.filter(function(j){ return venc.indexOf(j)<0 && excMes.indexOf(j)<0; });
       var potKO  = r2(perd.length * TAXA_KO);
@@ -16247,9 +16293,9 @@ window.addEventListener('load', function(){
 
       
       
-      var FIM_MESES = [0,4,8,12,17,21,25,30,34,39,43,47,50];
+      var FIM_MESES = T.fimMeses;
       var wkFechaMes = FIM_MESES[mes] || 0;
-      var wksNoLedger = Array.from(new Set(ledger.map(function(r){ return +r.wk; }))).filter(Boolean);
+      var wksNoLedger = Array.from(new Set(ledger.filter(function(r){ return +r.ano===ANO; }).map(function(r){ return +r.wk; }))).filter(Boolean);
       var maxWKLancada = wksNoLedger.length ? Math.max.apply(null, wksNoLedger) : 0;
       var fechado = wkFechaMes > 0 && maxWKLancada >= wkFechaMes;
 
@@ -16257,12 +16303,13 @@ window.addEventListener('load', function(){
     }
 
     function calcTri(ledger, tri){
+      var ANO = window.plazaAnoAtual(ledger), T = window.plazaTemp(ANO);
       var meses  = {1:[1,2,3],2:[4,5,6],3:[7,8,9],4:[10,11,12]}[tri];
-      var rows   = ledger.filter(function(r){ return meses.indexOf(+r.mes)>=0; });
+      var rows   = ledger.filter(function(r){ return meses.indexOf(+r.mes)>=0 && +r.ano===ANO; });
       if(!rows.length) return null;
       var jogs   = Array.from(new Set(rows.map(function(r){return r.jogador;})));
       var entradas = rows.reduce(function(s,r){ return s+(+r.buyin||0)+(+r.rebuys||0); }, 0);
-      var extras = (typeof ENTRADAS_EXTRAS_TRI!=='undefined' && ENTRADAS_EXTRAS_TRI[tri]) || 0;
+      var extras = (T.extrasTri||{})[tri] || 0;
       var pot    = r2((entradas + extras) * R_TRI);
 
       var pts = {};
@@ -16276,10 +16323,10 @@ window.addEventListener('load', function(){
       rank.slice(0,5).forEach(function(e,i){ premTri[e[0]] = r2(pot * PERC[i]); });
 
       
-      var FIM_MESES = [0,4,8,12,17,21,25,30,34,39,43,47,50];
+      var FIM_MESES = T.fimMeses;
       var ultimoMesTri = Math.max.apply(null, meses);
       var wkFechaTri = FIM_MESES[ultimoMesTri] || 0;
-      var wksNoLedger = Array.from(new Set(ledger.map(function(r){ return +r.wk; }))).filter(Boolean);
+      var wksNoLedger = Array.from(new Set(ledger.filter(function(r){ return +r.ano===ANO; }).map(function(r){ return +r.wk; }))).filter(Boolean);
       var maxWKLancada = wksNoLedger.length ? Math.max.apply(null, wksNoLedger) : 0;
       var fechado = wkFechaTri > 0 && maxWKLancada >= wkFechaTri;
 
@@ -16291,7 +16338,7 @@ window.addEventListener('load', function(){
       if(!rows.length) return null;
       var jogs   = Array.from(new Set(rows.map(function(r){return r.jogador;})));
       var entradas = rows.reduce(function(s,r){ return s+(+r.buyin||0)+(+r.rebuys||0); }, 0);
-      var extras = (typeof ENTRADAS_EXTRAS_ANO!=='undefined' && ENTRADAS_EXTRAS_ANO[ano]) || 0;
+      var extras = window.plazaTemp(ano).extrasAno || 0;
       var pot    = r2((entradas + extras) * R_ANO);
 
       var pts = {};
@@ -16315,7 +16362,8 @@ window.addEventListener('load', function(){
     var _cache = null;
     function get(ledger){
       if(_cache) return _cache;
-      var meses = Array.from(new Set(ledger.map(function(r){ return +r.mes; }))).filter(Boolean);
+      var _ANO = window.plazaAnoAtual(ledger);
+      var meses = Array.from(new Set(ledger.filter(function(r){ return +r.ano===_ANO; }).map(function(r){ return +r.mes; }))).filter(Boolean);
       var tris  = Array.from(new Set(meses.map(function(m){ return Math.ceil(m/3); })));
       var anos  = Array.from(new Set(ledger.map(function(r){ return +r.ano; }))).filter(Boolean);
       var result = { mes:{}, tri:{}, ano:{} };
@@ -16328,6 +16376,74 @@ window.addEventListener('load', function(){
     function reset(){ _cache = null; }
 
     return { get:get, reset:reset };
+  })();
+
+  // Planilhas mensal/trimestral/anual: refeitas a partir do engine (fonte única).
+  // As embutidas no HTML vinham do admin com regras antigas (ex.: anual parcial até novembro).
+  window.plazaSincronizarPlanilhas = function(){
+    try{
+      var L = getLedger(); if(!L.length) return;
+      window.PREMIO_ENGINE.reset();
+      var e = window.PREMIO_ENGINE.get(L);
+      var ANO = window.plazaAnoAtual(L);
+      var rowsAno = L.filter(function(r){ return +r.ano===ANO; });
+      var jogsAno = Array.from(new Set(rowsAno.map(function(r){ return r.jogador; }))).filter(Boolean).sort();
+      function soma(rs,j,campo){ return rs.reduce(function(s,r){ return r.jogador===j ? s+(+r[campo]||0) : s; },0); }
+      function rr(v){ return Math.round((+v||0)*100)/100; }
+      var men=[], tri=[], anu=[];
+      Object.keys(e.mes||{}).forEach(function(m){
+        var pm=e.mes[m]; if(!pm||!pm.fechado) return; m=+m;
+        var rs=rowsAno.filter(function(r){ return +r.mes===m; });
+        var ord=jogsAno.slice().sort(function(a,b){ return soma(rs,b,'pontos_calc')-soma(rs,a,'pontos_calc'); });
+        ord.forEach(function(j,i){
+          var sem=rr(soma(rs,j,'saldo_semana_final')), pr=rr(pm.premMes[j]||0), ko=rr(pm.premKO[j]||0), an=soma(rs,j,'antecipacao_dealer');
+          men.push({jogador:j, saldo_semanas:sem, antecipacao_total:an>0?an:null, pontos_mes_total:null, premio_mensal:pr, pos_tmp:i+1, ajuste_KO_mes:ko, kos_mes:pm.kos[j]||0, mes:m, saldo_mes_total:rr(sem+pr+ko)});
+        });
+      });
+      Object.keys(e.tri||{}).forEach(function(t){
+        var pt=e.tri[t]; if(!pt||!pt.fechado) return; t=+t;
+        var ms={1:[1,2,3],2:[4,5,6],3:[7,8,9],4:[10,11,12]}[t];
+        var rs=rowsAno.filter(function(r){ return ms.indexOf(+r.mes)>=0; });
+        var ord=jogsAno.slice().sort(function(a,b){ return soma(rs,b,'pontos_calc')-soma(rs,a,'pontos_calc'); });
+        ord.forEach(function(j,i){
+          var sem=rr(soma(rs,j,'saldo_semana_final')), pr=pt.premTri[j]!=null?rr(pt.premTri[j]):null;
+          tri.push({jogador:j, saldo_semanas:sem, pontos_trim_total:null, premio_trimestral:pr, pos_tmp:i+1, trimestre:t, saldo_trim_total:rr(sem+(pr||0))});
+        });
+      });
+      var pa=e.ano&&e.ano[ANO];
+      if(pa&&pa.fechado){
+        var ord=jogsAno.slice().sort(function(a,b){ return soma(rowsAno,b,'pontos_calc')-soma(rowsAno,a,'pontos_calc'); });
+        ord.forEach(function(j,i){
+          var sem=rr(soma(rowsAno,j,'saldo_semana_final')), pr=pa.premAno[j]!=null?rr(pa.premAno[j]):null;
+          anu.push({jogador:j, saldo_semanas:sem, pontos_ano_total:Math.round(soma(rowsAno.filter(function(r){return !+r.faltou;}),j,'pontos_calc')*10)/10, premio_anual:pr, pos_tmp:i+1, ano:ANO, saldo_anual_total:rr(sem+(pr||0))});
+        });
+      }
+      try{ MENSAL = men; }catch(x){} try{ TRIMESTRE = tri; }catch(x){} try{ ANUAL = anu; }catch(x){}
+      if(window.DATA){ window.DATA.mensal = men; window.DATA.trimestre = tri; window.DATA.anual = anu; }
+    }catch(err){ console.warn('plazaSincronizarPlanilhas', err); }
+  };
+  // Vigia os dados: quando o ledger muda (carregou do GitHub, nova semana, virada de ano),
+  // refaz planilhas, rótulos do ano, gráficos e a linha de prêmios dos cards.
+  (function(){
+    var _sig='', _n=0;
+    function tick(){
+      try{
+        var L=getLedger(); if(!L.length || !window.PREMIO_ENGINE) return;
+        var sig=window.plazaChave(L)+':'+L.length;
+        if(sig===_sig) return;
+        var primeira = !_sig; _sig=sig;
+        window.plazaSincronizarPlanilhas();
+        window.plazaAtualizarAno();
+        setTimeout(function(){
+          try{ if(!primeira && typeof refresh==='function') refresh(); }catch(x){}
+          try{ window.renderSaldoFin && window.renderSaldoFin(); }catch(x){}
+          try{ window.plazaRefazerLegendas && window.plazaRefazerLegendas(); }catch(x){}
+          try{ window.plazaAtualizarAno(); }catch(x){}
+        }, 400);
+      }catch(e){}
+    }
+    setInterval(tick, 700);
+    tick();
   })();
 
   // Títulos anuais: temporadas 2018-2026 + campeão de ano já fechado pelo engine
@@ -16710,12 +16826,24 @@ window.addEventListener('load', function(){
           // Incluir prêmio trimestral de trimestres fechados
           var tris = Array.from(new Set(meses.map(function(m){ return Math.ceil(m/3); })));
           tris.forEach(function(t){
+            // prêmio do trimestre entra só no mês que fecha o trimestre (mar, jun, set, dez)
+            if(sfMesFiltro !== 'todos' && +sfMesFiltro !== t*3) return;
             var pt = premio.tri[t];
             if(pt && pt.fechado){
               premTri += pt.premTri[j] || 0;
             }
           });
-          D[j] = r2(saldoSemanas + premMes + premKO + premTri);
+          // Prêmio anual: entra em dezembro (e no "todos") quando o ano fechou
+          var premAno = 0;
+          if(sfMesFiltro === 'todos' || +sfMesFiltro === 12){
+            var anosJ = {};
+            rows.forEach(function(r){ if(+r.ano) anosJ[+r.ano] = true; });
+            Object.keys(anosJ).forEach(function(a){
+              var pa = premio.ano[a];
+              if(pa && pa.fechado) premAno += pa.premAno[j] || 0;
+            });
+          }
+          D[j] = r2(saldoSemanas + premMes + premKO + premTri + premAno);
         });
       } else {
         
@@ -16784,6 +16912,8 @@ window.addEventListener('load', function(){
       var trisChecked = {};
       meses.forEach(function(m){
         var tri = Math.ceil(m / 3);
+        // prêmio do trimestre entra só no mês que fecha o trimestre (mar, jun, set, dez)
+        if(mesFiltro && mesFiltro !== 'todos' && +mesFiltro !== tri*3) return;
         if(!trisChecked[tri]){
           trisChecked[tri] = true;
           var pt = premio.tri[tri];
@@ -17711,7 +17841,7 @@ window.calcularBrasoesJogador = function(jogadorNome) {
   });
   // Grand Slam: ganhou semana + mês + trimestre JUNTOS (última semana do trimestre)
   var grandSlam=false;
-  var FIM_MESES_GS=[0,4,8,12,17,21,25,30,34,39,43,47,50];
+  var FIM_MESES_GS=window.plazaFimMeses();
   if(_engR) trimestres.forEach(function(t){
     var triData=_engR.tri[t]; if(!triData||!triData.fechado) return;
     // Último mês do trimestre e sua última WK
@@ -18172,7 +18302,7 @@ window.abrirPerfil = function(jogadorNome){
     
     // Grand Slam: ganhou semana + mês + trimestre na última WK do trimestre
     var grandSlam = false;
-    var _FIM_GS=[0,4,8,12,17,21,25,30,34,39,43,47,50];
+    var _FIM_GS=window.plazaFimMeses();
     trimestres.forEach(function(t){
       var wkFim = _FIM_GS[t*3]||0; if(!wkFim) return;
       // T fechado?
@@ -20302,7 +20432,7 @@ function buildPrevisao(){
   var wksLeftMes, wksLeftTri, wksLeftAno, labelMes, labelTri;
 
   // Mapa de fim de mês por semana (quartas-feiras exatas 2026)
-  var fimMeses = [0,4,8,12,17,21,25,30,34,39,43,47,50]; // wk que fecha cada mês (jan=4,fev=8,mar=12...)
+  var fimMeses = window.plazaFimMeses(); // wk que fecha cada mês (jan=4,fev=8,mar=12...)
   var nomesMes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
   var mesIdx = 0;
   for(var mi=0; mi<fimMeses.length-1; mi++){ if(wkNow <= fimMeses[mi+1]){ mesIdx=mi; break; } }
@@ -20317,8 +20447,8 @@ function buildPrevisao(){
   labelTri = 'T'+triAtual+' ('+wksLeftTri+' WK'+(wksLeftTri!==1?'s':'')+' restantes)';
 
   // Ano
-  wksLeftAno = Math.max(0, 52 - lastWK);
-  var labelAno = '2026 ('+wksLeftAno+' WK'+(wksLeftAno!==1?'s':'')+' restantes)';
+  wksLeftAno = Math.max(0, window.plazaTemp().fim - lastWK);
+  var labelAno = window.plazaAnoAtual()+' ('+wksLeftAno+' WK'+(wksLeftAno!==1?'s':'')+' restantes)';
 
   var wksRestMap = {mes: wksLeftMes, tri: wksLeftTri, ano: wksLeftAno};
   var labelMap   = {mes: labelMes,   tri: labelTri,   ano: labelAno};
@@ -20454,7 +20584,7 @@ window.addEventListener('load',function(){
     // Recalcular POTE acumulado
     var acum = 0, p = {};
     var _extrasAdicionados = false;
-    var _extrasAno = (typeof ENTRADAS_EXTRAS_ANO !== 'undefined' && ENTRADAS_EXTRAS_ANO[2026]) || 0;
+    var _extrasAno = (window.plazaTemp().extrasAno || 0);
     wks.forEach(function(wk){
       var ent = raw.filter(function(r){ return +r.wk===wk; })
                    .reduce(function(s,r){ return s+(+r.buyin||0)+(+r.rebuys||0); }, 0);
@@ -21584,7 +21714,7 @@ document.addEventListener('click', function(e){
 
 <script id="calculadora-js">
 (function(){
-  var TOTAL_WKS = (window.PLAZA_FIM_ANO&&window.PLAZA_FIM_ANO[2026])||52;
+  var TOTAL_WKS = window.plazaTemp().fim;
 
   function renderCalc(){
     var el = document.getElementById('calc-content');

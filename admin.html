@@ -428,6 +428,32 @@ html,body{min-height:100vh;background:var(--bg);color:var(--text);font-family:sy
 
 <script>
 var PW='poker2026';
+/* ══ TEMPORADAS (igual ao index.html) ══════════════════════════════════
+   Para um ano novo, acrescente a linha dele aqui e no index.html. */
+var PLAZA_TEMPORADAS = {
+  2026: { fim:50, fimMeses:[0,4,8,12,17,21,25,30,34,39,43,47,50],
+          jogadores:['Charles','Cristiano','Heron','Israel','Magu','Marcus','Oscar','Pedro','Rafa'],
+          extrasMes:{1:4}, extrasTri:{1:4}, extrasAno:4, koExcecoes:{1:['Rafa']} },
+  2027: { inicio:'2027-01-06', fim:51, fimMeses:[0,4,8,13,17,21,26,30,34,39,43,47,51],
+          jogadores:['Charles','Filipe','Heron','Israel','Magu','Marcus','Oscar','Pedro','Rafa'],
+          extrasMes:{}, extrasTri:{}, extrasAno:0, koExcecoes:{} }
+};
+function plazaTemp(ano){ return PLAZA_TEMPORADAS[+ano] || { fim:52, fimMeses:[0,4,8,13,17,21,26,30,35,39,43,48,52], jogadores:null, extrasMes:{}, extrasTri:{}, extrasAno:0, koExcecoes:{} }; }
+function plazaAnoLed(){ var a=0; (_led||[]).forEach(function(r){ if(+r.ano>a) a=+r.ano; }); return a; }
+// Temporada atual já chegou na última WK e existe a próxima configurada → a próxima noite é a WK1 do ano novo
+function plazaViradaPendente(){
+  var a=plazaAnoLed(); if(!a) return null;
+  var T=PLAZA_TEMPORADAS[a], N=PLAZA_TEMPORADAS[a+1]; if(!T||!N) return null;
+  var w=gwks(); var mx=w.length?Math.max.apply(null,w):0;
+  return mx>=T.fim ? {ano:a+1, inicio:N.inicio} : null;
+}
+// Jogadores da noite conforme o ano da data
+function plazaSetPLPorAno(ano){
+  var T=PLAZA_TEMPORADAS[+ano]; if(!T||!T.jogadores) return false;
+  var novo=T.jogadores.slice(); if(novo.join('|')===PL.join('|')) return false;
+  PL=novo; return true;
+}
+var _arquivoTemporada=null; // temporada que fecha na virada (vai para temporadas/ANO-*.json)
 var PL=['Charles','Cristiano','Heron','Israel','Magu','Marcus','Oscar','Pedro','Rafa'];
 var AC=['Glacial - Ninguem falava','Fria - Mesa reservada','Neutra - Noite tranquila','Aquecida - Tensao leve','Animada - Boa energia','Tensa - Discussoes','Quente - Drama na mesa','Picante - Provocacoes','Vulcanica - Caos total','Explosiva - Noite historica','APOCALIPSE - A mais louca da historia'];
 var _html=null,_led=[],_nfd={},_ewk=null,_eli={};
@@ -649,6 +675,7 @@ function buildWT(){
 function _fmtISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function dataDaWK(wk){
   wk=parseInt(wk,10)||0; if(!wk||!_led.length) return '';
+  var _vp=plazaViradaPendente(); if(_vp && wk===1) return _vp.inicio;
   var wks=gwks(); if(!wks.length) return '';
   // usa a WK registrada mais próxima abaixo dela como referência
   var ref=wks.filter(function(w){return w<=wk;}).pop()||wks[wks.length-1];
@@ -657,7 +684,7 @@ function dataDaWK(wk){
   var p=r.data_wk.split('-').map(Number);
   return _fmtISO(new Date(p[0],p[1]-1,p[2]+7*(wk-ref)));
 }
-function proximaWK(){ var w=gwks(); return w.length?Math.max.apply(null,w)+1:1; }
+function proximaWK(){ if(plazaViradaPendente()) return 1; var w=gwks(); return w.length?Math.max.apply(null,w)+1:1; }
 // Preenche WK e data do Modo ao Vivo e da Nova Noite sozinho.
 // Se já existe uma noite ao vivo em andamento (WK ainda não publicada), mantém ela.
 function sugerirSemanas(){
@@ -687,7 +714,7 @@ function liveTrocouWK(){
 }
 function novaNoite(){
   _ewk=null;var wks=gwks();
-  document.getElementById('nwk').value=wks.length?Math.max.apply(null,wks)+1:1;
+  document.getElementById('nwk').value=proximaWK();
   var _dn=dataDaWK(document.getElementById('nwk').value); if(_dn){ document.getElementById('ndata').value=_dn; autoMesTri(_dn); }
   document.getElementById('nftit').textContent='Nova Noite';
   document.getElementById('bdelwk').style.display='none';
@@ -700,7 +727,7 @@ function editWK(wk){
   document.getElementById('nmes').value=f.mes||1;document.getElementById('ntri').value=f.trimestre||1;
   document.getElementById('nftit').textContent='Editando WK'+String(wk).padStart(2,'0');
   document.getElementById('bdelwk').style.display='inline-flex';
-  buildPT(ent);buildEliList(wk);syncKOsFromElis();updateWeekValidation();document.getElementById('nf').style.display='block';
+  plazaSetPLPorAno(+f.ano||plazaAnoLed());buildPT(ent);buildEliList(wk);syncKOsFromElis();updateWeekValidation();document.getElementById('nf').style.display='block';
   document.querySelectorAll('#wt button').forEach(function(t){t.classList.toggle('on',t.textContent==='WK'+String(wk).padStart(2,'0'));});
 }
 function cancelN(){document.getElementById('nf').style.display='none';_ewk=null;document.querySelectorAll('#wt button').forEach(function(t){t.classList.remove('on');});}
@@ -832,7 +859,10 @@ function sp(c){var tr=c.closest('tr'),s=tr.querySelector('.ep');if(c.checked){s.
 function salvarNoite(){
   var wk=parseInt(document.getElementById('nwk').value)||0,data=document.getElementById('ndata').value;
   var mes=parseInt(document.getElementById('nmes').value)||1,tri=parseInt(document.getElementById('ntri').value)||1;
-  var ano=data?parseInt(data.split('-')[0]):2026;
+  var ano=data?parseInt(data.split('-')[0]):(plazaAnoLed()||new Date().getFullYear());
+  var _anoLed=plazaAnoLed();
+  if(_anoLed && ano<_anoLed){ toast('Esta data é de '+ano+', mas a temporada atual é '+_anoLed+'. Confira a data.'); return false; }
+
   if(!wk||!data){toast('Preencha WK e Data');return false;}
 
   syncKOsFromElis();
@@ -845,6 +875,13 @@ function salvarNoite(){
   var CUSTO_DEALER=200;
   function ptsPosicao(pos){ return Math.max(4000, 20000-(pos-1)*2000); }
 
+  if(_anoLed && ano>_anoLed && !_arquivoTemporada){
+    if(!confirm('A WK'+(parseInt(document.getElementById('nwk').value)||0)+' é de '+ano+'.\n\nIsso FECHA a temporada '+_anoLed+' e começa '+ano+' do zero no dashboard.\nA temporada '+_anoLed+' fica guardada na pasta "temporadas" do GitHub.\n\nContinuar?')) return false;
+    _arquivoTemporada={ano:_anoLed, ledger:_led.slice(), eliminacoes:JSON.parse(JSON.stringify(_eli||{})), atas:JSON.parse(JSON.stringify(_nfd.atas||{}))};
+    _led=[]; _eli={}; _nfd.atas={};
+    try{localStorage.setItem('nf_data_plaza',JSON.stringify(_nfd));}catch(e){}
+    plazaSetPLPorAno(ano);
+  }
   _led=_led.filter(function(r){return+r.wk!==wk;});
   var rows=valid.state.rows;
   var nTotal=rows.length;
@@ -1072,10 +1109,11 @@ function baixar(){
       var PLAYERS_ALL = Array.from(new Set(_led.map(function(r){return r.jogador;}).filter(Boolean))).sort();
       var R_MES = 3, R_TRI = 2, TAXA_KO = 5;
       var DIST_P = [0.40,0.30,0.15,0.10,0.05];
-      var EXTRAS_MES = {1:4};
-      var EXTRAS_TRI = {1:4};
+      var _T = plazaTemp(plazaAnoLed());
+      var EXTRAS_MES = _T.extrasMes||{};
+      var EXTRAS_TRI = _T.extrasTri||{};
       // FIM_MESES[mes] = última WK do mês
-      var FIM_MESES = [0,4,8,12,17,21,25,30,34,38,43,47,52];
+      var FIM_MESES = _T.fimMeses.slice();
       // Trimestre por mês
       var MES_TRI = {1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:4,11:4,12:4};
 
@@ -1171,7 +1209,7 @@ function baixar(){
         });
         var ent = rows.filter(function(r){return !r.faltou;})
                       .reduce(function(s,r){return s+(+r.buyin||0)+(+r.rebuys||0);},0);
-        var pot = (ent + (EXTRAS_TRI[1]||0)) * R_TRI; // same rate as tri
+        var pot = (ent + (_T.extrasAno||0)) * R_TRI; // mesma taxa do tri
         var ranking = PLAYERS_ALL.slice().sort(function(a,b){return pts[b]-pts[a];});
         return ranking.map(function(p, i){
           var premio = i<5 ? Math.round(pot*DIST_P[i]*100)/100 : null;
@@ -1207,7 +1245,7 @@ function baixar(){
       var newAnual = [];
       // For now always include current year's accumulated (even if not fully closed)
       if(anosNoLedger.length>0){
-        var ano = anosNoLedger[0];
+        var ano = plazaAnoLed();
         newAnual = calcAnual(ano, mesesFechados);
       }
 
@@ -1224,6 +1262,11 @@ function baixar(){
 
     downloadBlob('index.html', u, 'text/html;charset=utf-8');
     downloadBlob('atas.json', JSON.stringify(_nfd.atas||{}, null, 2), 'application/json;charset=utf-8');
+    if(_arquivoTemporada){
+      var _aA=_arquivoTemporada.ano;
+      downloadBlob('temporadas/'+_aA+'-dados.json', JSON.stringify({ano:_aA, ledger:_arquivoTemporada.ledger, eliminacoes:_arquivoTemporada.eliminacoes, arquivado:new Date().toISOString()}, null, 2), 'application/json;charset=utf-8');
+      downloadBlob('temporadas/'+_aA+'-atas.json', JSON.stringify(_arquivoTemporada.atas||{}, null, 2), 'application/json;charset=utf-8');
+    }
 
     // Gerar dados.json extraindo dados do HTML carregado
     try {
@@ -1747,6 +1790,11 @@ function autoMesTri(dateVal, prefix){
   var triEl=document.getElementById(pfx+'tri')||document.getElementById(pfx+'-tri');
   if(mesEl) mesEl.value=m;
   if(triEl) triEl.value=t;
+  // Temporada nova: troca a lista de jogadores e remonta a tabela da noite (só em noite nova)
+  if(plazaSetPLPorAno(d.getFullYear())){
+    try{ if(pfx==='n' && _ewk===null && document.getElementById('ptb')){ buildPT(null); buildEliList(0); } }catch(e){}
+    try{ var pj=document.getElementById('apj'); if(pj) pj.innerHTML='<option value="">- Jogador -</option>'+PL.map(function(p){return'<option>'+p+'</option>';}).join(''); }catch(e){}
+  }
 }
 
 // ── Chamada genérica ao Claude ────────────────────────────
@@ -2038,14 +2086,14 @@ function gerarArquivosPublicacao(){
 async function commitArquivosGitHub(arq, msg, st){
   try{
     var nAt=Object.keys(JSON.parse(arq['atas.json']||'{}')).length;
-    if(nAt<20&&!confirm('Atenção: o atas.json vai ser publicado com só '+nAt+' ata(s). O normal é ter todas as semanas. Publicar mesmo assim?')) throw new Error('Publicação cancelada');
+    if(nAt<Math.min(20,gwks().length-1)&&!confirm('Atenção: o atas.json vai ser publicado com só '+nAt+' ata(s). O normal é ter todas as semanas. Publicar mesmo assim?')) throw new Error('Publicação cancelada');
   }catch(e){ if(e.message==='Publicação cancelada') throw e; }
   var token=localStorage.getItem('gh_token')||'';
   var repo=localStorage.getItem('gh_repo')||'iorb07-ica/poker-dashboard';
   var branch=localStorage.getItem('gh_branch')||'main';
   if(!token) throw new Error('Configure o GitHub Token na Seção 7');
   var headers={'Authorization':'token '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'};
-  var ordem=['index.html','dados.json','atas.json'].filter(function(n){return arq[n]!=null;});
+  var ordem=Object.keys(arq).filter(function(n){return n.indexOf('temporadas/')===0;}).concat(['index.html','dados.json','atas.json'].filter(function(n){return arq[n]!=null;}));
   for(var i=0;i<ordem.length;i++){
     var path=ordem[i];
     if(st) st.textContent='📡 Publicando '+path+' ('+(i+1)+'/'+ordem.length+')...';
@@ -2057,6 +2105,7 @@ async function commitArquivosGitHub(arq, msg, st){
     var j={}; try{ j=await r.json(); }catch(e){}
     if(!r.ok||!j.content) throw new Error(path+': '+(j.message||('erro '+r.status)));
   }
+  _arquivoTemporada=null;
 }
 // Botão da Seção 2: salva a semana do formulário e publica os 3 arquivos
 async function salvarEPublicar(){
