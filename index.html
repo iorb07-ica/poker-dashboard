@@ -4,7 +4,9 @@
 <head>
 <meta charset="utf-8"/>
 <!-- Stub antecipado: garante que iniciarTour nunca seja undefined antes do tour carregar -->
-<script>window.PLAZA_FIM_ANO={2026:50}; /* última WK de cada temporada: WK50 fechou dez, T4 e o ano de 2026 */</script>
+<script>window.PLAZA_FIM_ANO={2026:50}; /* última WK de cada temporada: WK50 fechou dez, T4 e o ano de 2026 */
+/* Mês de referência = mês da última semana lançada (não a data do dia). Até a WK1 de 2027 ser lançada, o dashboard abre em dezembro/2026. */
+window.plazaRefMes=function(){var L=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);var b=null;L.forEach(function(r){if(!b||+r.ano>+b.ano||(+r.ano===+b.ano&&+r.wk>+b.wk))b=r;});return b?{ano:+b.ano,mes:+b.mes,wk:+b.wk}:null;};</script>
 <script>window.iniciarTour=function(){if(typeof window.renderStep==='function'){renderStep(0);}else{setTimeout(function(){if(typeof window.renderStep==='function')renderStep(0);else if(typeof window._tourReady==='function')window._tourReady();},400);}};</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://ntfy.sh https://api.anthropic.com; font-src 'self' data:;"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" name="viewport"/>
@@ -5321,6 +5323,7 @@ window.hofSub=function(k){
 (function(){
   // Classificação final de cada temporada (planilha oficial). A temporada atual é calculada ao vivo pelo ledger.
   var HIST = {
+    2026:['Israel','Pedro','Heron','Magu','Charles','Oscar','Marcus','Rafa','Cristiano'],
     2025:['Marcus','Israel','Magu','Heron','Pedro','Oscar','Cristiano','Leo','Charles'],
     2024:['Israel','Magu','Pedro','Oscar','Ezra','Heron','Cristiano','Marcus','Filipe'],
     2023:['Magu','Marcus','Filipe','Israel','Rafa','Pedro','Cristiano','Oscar','Ewe'],
@@ -6480,7 +6483,7 @@ function pixCopiarJogSel(btn){
   
   var sfSel = document.getElementById('sf-mes-select');
   var mesSel = sfSel ? parseInt(sfSel.value) : null;
-  var mesAtual = new Date().getMonth() + 1;
+  var mesAtual = ((window.plazaRefMes&&window.plazaRefMes())||{mes:new Date().getMonth()+1}).mes;
   var aviso = document.getElementById('pix-mes-aviso');
   if(mesSel && mesSel !== mesAtual){
     var nomesMes = ['','Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -11037,6 +11040,7 @@ document.addEventListener('DOMContentLoaded', function(){
  return d;
  }
  function monthForFilters(now){
+ var _ref=window.plazaRefMes&&window.plazaRefMes(); if(_ref) return {y:_ref.ano, m:_ref.mes-1};
  var y=now.getFullYear(), m=now.getMonth(); 
  var fw=firstWednesday(y,m);
  if(now < fw){ 
@@ -11148,6 +11152,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   function currentMonthForFilters(){
+    var _ref=window.plazaRefMes&&window.plazaRefMes(); if(_ref) return { y:_ref.ano, m:_ref.mes-1 };
     var now = new Date(); now.setHours(12,0,0,0);
     var y = now.getFullYear(), m = now.getMonth();
     if(now < firstWednesday(y, m)){
@@ -16325,16 +16330,16 @@ window.addEventListener('load', function(){
     return { get:get, reset:reset };
   })();
 
-  // Títulos anuais: temporadas 2018-2025 + campeão de ano já fechado pelo engine
+  // Títulos anuais: temporadas 2018-2026 + campeão de ano já fechado pelo engine
   window.plazaTitulos = function(nome){
-    var base = {'Israel':5,'Magu':2,'Marcus':1};
+    var base = {'Israel':6,'Magu':2,'Marcus':1}; // 2018-2026
     var t = base[nome] || 0;
     try{
       var L = getLedger();
       var eng = window.PREMIO_ENGINE.get(L);
       Object.keys(eng.ano||{}).forEach(function(a){
         var pa = eng.ano[a];
-        if(+a>2025 && pa && pa.fechado && pa.rank && pa.rank[0] && pa.rank[0][0]===nome) t++;
+        if(+a>2026 && pa && pa.fechado && pa.rank && pa.rank[0] && pa.rank[0][0]===nome) t++;
       });
     }catch(e){}
     return t;
@@ -16419,7 +16424,7 @@ window.addEventListener('load', function(){
 
     
     
-    var mesAtualCalc = new Date().getMonth()+1;
+    var mesAtualCalc = ((window.plazaRefMes&&window.plazaRefMes())||{mes:new Date().getMonth()+1}).mes;
     var mesesFechados = {}; 
     var trisFechados  = {}; 
     Object.keys(premio.mes).forEach(function(m){ if(premio.mes[m]&&premio.mes[m].fechado) mesesFechados[+m]=true; });
@@ -18757,7 +18762,7 @@ window.abrirPerfil = function(jogadorNome){
   })();
 
   (function(){
-    var mesAtual = new Date().getMonth() + 1;
+    var mesAtual = ((window.plazaRefMes&&window.plazaRefMes())||{mes:new Date().getMonth()+1}).mes;
 
     // Apenas semanas registradas na plataforma (ledger)
     var wksMes = all.filter(function(r){ return +r.mes === mesAtual; });
@@ -18893,7 +18898,7 @@ window.abrirPerfil = function(jogadorNome){
   var mensalMap = {};
   (function(){
     var _eng = PREMIO_ENGINE.get(getLedger());
-    var mesAtualPM = new Date().getMonth() + 1;
+    var mesAtualPM = ((window.plazaRefMes&&window.plazaRefMes())||{mes:new Date().getMonth()+1}).mes;
     Object.keys(_eng.mes).forEach(function(m){
       var pm = _eng.mes[+m];
       if(!pm) return;
@@ -18915,7 +18920,7 @@ window.abrirPerfil = function(jogadorNome){
   // Para o mês corrente em aberto, não marca nada
   var wkUltimoDoMes = {};
   (function(){
-    var mesAtualCalc = new Date().getMonth() + 1; // mês atual real
+    var mesAtualCalc = ((window.plazaRefMes&&window.plazaRefMes())||{mes:new Date().getMonth()+1}).mes; // mês atual real
 
     // Agrupar todas as WKs do ledger por mês
     var wksPorMes = {};
