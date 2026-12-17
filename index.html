@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <!-- Stub antecipado: garante que iniciarTour nunca seja undefined antes do tour carregar -->
+<script>window.PLAZA_FIM_ANO={2026:50}; /* última WK de cada temporada: WK50 fechou dez, T4 e o ano de 2026 */</script>
 <script>window.iniciarTour=function(){if(typeof window.renderStep==='function'){renderStep(0);}else{setTimeout(function(){if(typeof window.renderStep==='function')renderStep(0);else if(typeof window._tourReady==='function')window._tourReady();},400);}};</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://ntfy.sh https://api.anthropic.com; font-src 'self' data:;"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" name="viewport"/>
@@ -3556,7 +3557,7 @@ body.mobile-mode #libwarn { display: none !important; }
   var PLAYERS=['Israel','Magu','Heron','Charles','Oscar','Pedro','Cristiano','Marcus','Rafa'];
   var PERC=[0.40,0.30,0.15,0.10,0.05];
   var MES_NOMES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  var MES_WKS={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50,51,52]};
+  var MES_WKS={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]};
   var R_MES=3, R_TRI=2, EXTRAS_MES={1:4}, EXTRAS_TRI={1:4};
 
   function getAvatarUrl(n){ return (window.photoFor && window.photoFor(n)) || 'https://github.com/iorb07-ica/poker-dashboard/blob/main/avatars/'+n.toLowerCase()+'.jpg?raw=true'; }
@@ -3698,7 +3699,7 @@ window._updateTriBadge = function(tri){
   }
 };
 window._updateMesBadge = function(mes, wkMax){
-  var FIM_MESES=[0,4,8,12,17,21,25,30,34,39,43,47,52];
+  var FIM_MESES=[0,4,8,12,17,21,25,30,34,39,43,47,50];
   var maxWKG = wkMax || (window.RAW&&window.RAW.length ? Math.max.apply(null,window.RAW.map(function(r){return+r.wk||0;})) : 0);
   var fechado = FIM_MESES[+mes]>0 && maxWKG>=FIM_MESES[+mes];
   // Atualizar badge
@@ -3912,7 +3913,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     mtMesCur = mes;
     var _ledR=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
     var _wksReal=Array.from(new Set(_ledR.filter(function(r){return+r.mes===mes;}).map(function(r){return+r.wk||0;}))).sort(function(a,b){return a-b;});
-    var wkMap = {1:4, 2:8, 3:12, 4:17, 5:21, 6:26, 7:30, 8:34, 9:39, 10:43, 11:47, 12:52};
+    var wkMap = {1:4, 2:8, 3:12, 4:17, 5:21, 6:26, 7:30, 8:34, 9:39, 10:43, 11:47, 12:50};
     var maxWk = _wksReal.length ? _wksReal[_wksReal.length-1] : (wkMap[mes]||11);
     mtMesCurWK = maxWk;
     var slider = document.getElementById('mt-mes-slider');
@@ -4028,7 +4029,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
   var PLAYERS=['Israel','Magu','Heron','Charles','Oscar','Pedro','Cristiano','Marcus','Rafa'];
   var PERC=[0.40,0.30,0.15,0.10,0.05];
   var MES_NOMES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  var MES_WKS={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50,51,52]};
+  var MES_WKS={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]};
   var R_MES=3, R_TRI=2, EXTRAS_MES={1:4}, EXTRAS_TRI={1:4};
 
   function getAvatarUrl(n){ return (window.photoFor && window.photoFor(n)) || 'https://github.com/iorb07-ica/poker-dashboard/blob/main/avatars/'+n.toLowerCase()+'.jpg?raw=true'; }
@@ -4209,7 +4210,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     mtMesCur = mes;
     var _ledR=(window.RAW&&window.RAW.length)?window.RAW:((window.DATA&&window.DATA.ledger)||[]);
     var _wksReal=Array.from(new Set(_ledR.filter(function(r){return+r.mes===mes;}).map(function(r){return+r.wk||0;}))).sort(function(a,b){return a-b;});
-    var wkMap = {1:4, 2:8, 3:12, 4:17, 5:21, 6:26, 7:30, 8:34, 9:39, 10:43, 11:47, 12:52};
+    var wkMap = {1:4, 2:8, 3:12, 4:17, 5:21, 6:26, 7:30, 8:34, 9:39, 10:43, 11:47, 12:50};
     var maxWk = _wksReal.length ? _wksReal[_wksReal.length-1] : (wkMap[mes]||11);
     mtMesCurWK = maxWk;
     var slider = document.getElementById('mt-mes-slider');
@@ -4356,7 +4357,7 @@ window._applyDelta = function(prefix, name, currIdx, prevRanking){
     if(_sliderAno){ _sliderAno.max = _maxWK; _sliderAno.value = _maxWK; }
     // Renderizar com dados atuais
     var rMes = getRankingMes(_mesAtual, _maxWK);
-    var _wkMesMapI={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50,51,52]};
+    var _wkMesMapI={1:[1,2,3,4],2:[5,6,7,8],3:[9,10,11,12],4:[13,14,15,16,17],5:[18,19,20,21],6:[22,23,24,25],7:[26,27,28,29,30],8:[31,32,33,34,35],9:[35,36,37,38,39],10:[40,41,42,43],11:[44,45,46,47],12:[48,49,50]};
     var _wksMesI=_wkMesMapI[_mesAtual]||[]; var _prevWkMesI=_wksMesI.indexOf(_maxWK)>0?_wksMesI[_wksMesI.indexOf(_maxWK)-1]:null;
     var _prevRkMesI=_prevWkMesI?getRankingMes(_mesAtual,_prevWkMesI):[];
     window.renderRows('mt-mes', rMes, getPotMes(_mesAtual, _maxWK), false, _prevRkMesI);
@@ -5352,7 +5353,7 @@ window.hofSub=function(k){
         if(+r.wk>WKATUAL) WKATUAL=+r.wk;
       });
       var lista=Object.keys(t).sort(function(a,b){return t[b]-t[a];});
-      if(lista.length){ DADOS[ano]=lista; ATUAL=ano; }
+      if(lista.length){ DADOS[ano]=lista; var _fimT=(window.PLAZA_FIM_ANO||{})[ano]||0; ATUAL=(_fimT&&WKATUAL>=_fimT)?null:ano; }
     }
     ANOS=Object.keys(DADOS).map(Number).sort(function(a,b){return a-b;});
   }
@@ -9069,7 +9070,7 @@ function calcularTodasReliquias(){
 
       // HOF titulos
       var HOF = {'Israel':5,'Magu':2,'Marcus':1};
-      var titulosAnuais = HOF[jog] || 0;
+      var titulosAnuais = window.plazaTitulos ? window.plazaTitulos(jog) : (HOF[jog] || 0);
       var olimpo = titulosAnuais >= 1;
       var eterno  = titulosAnuais >= 3;
 
@@ -9117,7 +9118,7 @@ function calcularTodasReliquias(){
       })();
       // Grand Slam: ganhou semana + mês + trimestre na última WK do trimestre
       var grandSlam = (function(){
-        var FIM_GS=[0,4,8,12,17,21,25,30,34,39,43,47,52];
+        var FIM_GS=[0,4,8,12,17,21,25,30,34,39,43,47,50];
         var found=false;
         tris.forEach(function(t){
           if(!triFechado(t)) return;
@@ -9498,7 +9499,7 @@ prevRowsMini.forEach((r,i)=>{ prevPosMapMini[r.jogador]=i+1; });
 
 // ── MÊS: badge de encerrado + coroa no campeão ───────────────────────────
 if(per==='mes'){
-  const FIM_MESES=[0,4,8,12,17,21,25,30,34,39,43,47,52];
+  const FIM_MESES=[0,4,8,12,17,21,25,30,34,39,43,47,50];
   const maxWKGlobal = RAW.length ? Math.max(...RAW.map(r=>+r.wk||0)) : 0;
   const mesFechado = FIM_MESES[+val]>0 && maxWKGlobal>=FIM_MESES[+val];
   // Atualizar badge no header do card
@@ -10850,6 +10851,9 @@ function refreshAwards(){
 
  
  
+ if(_anoFechado && !Object.keys(anualByJ).length){
+   try{ var _pa=_engA.ano[+val]; Object.keys(_pa.premAno||{}).forEach(function(j){ anualByJ[norm(j)]=_pa.premAno[j]; }); }catch(e){}
+ }
  const monthsPlayed = Array.from(new Set(rows.map(r=>+r.mes).filter(Boolean)));
  const monthsN = Math.max(1, monthsPlayed.length || 1);
 
@@ -16173,7 +16177,7 @@ window.addEventListener('load', function(){
   }
   function tdNeg(v, bold){
     if(!v || v===0) return '<td style="padding:7px 10px;text-align:right;color:rgba(255,255,255,.2);">—</td>';
-    return '<td style="padding:7px 10px;text-align:right;color:#ef4444;'+(bold?'font-weight:700;':'')+'">-R$ '+v.toFixed(2).replace('.',',')+'</td>';
+    return '<td style="padding:7px 10px;text-align:right;color:#ef4444;'+(bold?'font-weight:700;':'')+'">-R$ '+Math.abs(v).toFixed(2).replace('.',',')+'</td>';
   }
   function tdVal(v, bold){
     if(v===null||v===undefined||v===0) return '<td style="padding:7px 10px;text-align:right;color:rgba(255,255,255,.2);">—</td>';
@@ -16238,7 +16242,7 @@ window.addEventListener('load', function(){
 
       
       
-      var FIM_MESES = [0,4,8,12,17,21,25,30,34,39,43,47,52];
+      var FIM_MESES = [0,4,8,12,17,21,25,30,34,39,43,47,50];
       var wkFechaMes = FIM_MESES[mes] || 0;
       var wksNoLedger = Array.from(new Set(ledger.map(function(r){ return +r.wk; }))).filter(Boolean);
       var maxWKLancada = wksNoLedger.length ? Math.max.apply(null, wksNoLedger) : 0;
@@ -16267,7 +16271,7 @@ window.addEventListener('load', function(){
       rank.slice(0,5).forEach(function(e,i){ premTri[e[0]] = r2(pot * PERC[i]); });
 
       
-      var FIM_MESES = [0,4,8,12,17,21,25,30,34,39,43,47,52];
+      var FIM_MESES = [0,4,8,12,17,21,25,30,34,39,43,47,50];
       var ultimoMesTri = Math.max.apply(null, meses);
       var wkFechaTri = FIM_MESES[ultimoMesTri] || 0;
       var wksNoLedger = Array.from(new Set(ledger.map(function(r){ return +r.wk; }))).filter(Boolean);
@@ -16295,7 +16299,9 @@ window.addEventListener('load', function(){
       var premAno = {};
       rank.slice(0,5).forEach(function(e,i){ premAno[e[0]] = r2(pot * PERC[i]); });
 
-      var fechado = false; 
+      var _fimAno = (window.PLAZA_FIM_ANO||{})[ano] || 0;
+      var _maxWKAno = rows.reduce(function(m,r){ return Math.max(m, +r.wk||0); }, 0);
+      var fechado = _fimAno > 0 && _maxWKAno >= _fimAno;
 
       return { pot:pot, premAno:premAno, rank:rank, fechado:fechado, entradas:entradas };
     }
@@ -16318,6 +16324,21 @@ window.addEventListener('load', function(){
 
     return { get:get, reset:reset };
   })();
+
+  // Títulos anuais: temporadas 2018-2025 + campeão de ano já fechado pelo engine
+  window.plazaTitulos = function(nome){
+    var base = {'Israel':5,'Magu':2,'Marcus':1};
+    var t = base[nome] || 0;
+    try{
+      var L = getLedger();
+      var eng = window.PREMIO_ENGINE.get(L);
+      Object.keys(eng.ano||{}).forEach(function(a){
+        var pa = eng.ano[a];
+        if(+a>2025 && pa && pa.fechado && pa.rank && pa.rank[0] && pa.rank[0][0]===nome) t++;
+      });
+    }catch(e){}
+    return t;
+  };
 
   function getMensal(){
     if(typeof MENSAL!=='undefined'&&Array.isArray(MENSAL)&&MENSAL.length) return MENSAL;
@@ -16404,7 +16425,9 @@ window.addEventListener('load', function(){
     Object.keys(premio.mes).forEach(function(m){ if(premio.mes[m]&&premio.mes[m].fechado) mesesFechados[+m]=true; });
     Object.keys(premio.tri).forEach(function(t){ if(premio.tri[t]&&premio.tri[t].fechado) trisFechados[+t]=true; });
     var mostrarTri = Object.keys(trisFechados).length > 0;
-    var mostrarAno = false; 
+    var anosFechados = {};
+    Object.keys(premio.ano||{}).forEach(function(a){ if(premio.ano[a]&&premio.ano[a].fechado) anosFechados[+a]=true; });
+    var mostrarAno = Object.keys(anosFechados).length > 0;
 
     
     var mesDaWK = {}; var wkFechaMes = {};
@@ -16419,6 +16442,13 @@ window.addEventListener('load', function(){
       var meses={1:[1,2,3],2:[4,5,6],3:[7,8,9],4:[10,11,12]}[+t];
       var ultimoMes = Math.max.apply(null, meses.filter(function(m){ return wkFechaMes[m]; }));
       if(wkFechaMes[ultimoMes]) triDaWK[wkFechaMes[ultimoMes]] = +t;
+    });
+    // WK que fecha cada ano encerrado
+    var anoDaWKFim = {};
+    Object.keys(anosFechados).forEach(function(a){
+      var wkFimA = 0;
+      rows.forEach(function(r){ if(+r.ano===+a && +r.wk>wkFimA) wkFimA=+r.wk; });
+      if(wkFimA) anoDaWKFim[wkFimA] = +a;
     });
 
         
@@ -16470,13 +16500,15 @@ window.addEventListener('load', function(){
           var pt = premio.tri[triN];
           if(pt) totPremTri += r2(pt.premTri[nome]||0);
         }
+        var anoN = anoDaWKFim[wk];
+        if(anoN && anosFechados[anoN]){
+          var pa = premio.ano[anoN];
+          if(pa) totPremAno += r2(pa.premAno[nome]||0);
+        }
       });
 
       
-      totPremAno = 0;
-
-      
-      var saldoFinanceiro = r2(totSaldo + totKoGanho + totKoPag + totPremMes + totPremTri);
+      var saldoFinanceiro = r2(totSaldo + totKoGanho + totKoPag + totPremMes + totPremTri + totPremAno);
 
       
       var saldoEfetivo = r2(saldoFinanceiro - totAntecip);
@@ -16518,6 +16550,7 @@ window.addEventListener('load', function(){
         +th('Pg. KO',    'right','#ef4444')
         +th('Prêm. Mês', 'right','#86efac')
         +(mostrarTri?th('Prêm. Tri','right','#a78bfa'):'')
+        +(mostrarAno?th('Prêm. Ano','right','#06b6d4'):'')
         +th('Saldo Sem.','right','#e6edf3',true)
         +'</tr></thead><tbody>';
 
@@ -16546,11 +16579,13 @@ window.addEventListener('load', function(){
         }
         var _triN = triDaWK[wk];
         if(_triN && trisFechados[_triN]){ var _pt=premio.tri[_triN]; if(_pt) premTri=r2(_pt.premTri[nome]||0); }
+        var _anoN = anoDaWKFim[wk];
+        if(_anoN && anosFechados[_anoN]){ var _pa=premio.ano[_anoN]; if(_pa) premAno=r2(_pa.premAno[nome]||0); }
 
         
         var isCloseMes = !!(mes && mesesFechados[mes] && wkFechaMes[mes]===wk);
-        var isCloseTri = false; 
-        var isCloseAno = false; 
+        var isCloseTri = !!(_triN && trisFechados[_triN]);
+        var isCloseAno = !!(_anoN && anosFechados[_anoN]);
         var borderBot  = isCloseAno?'2px solid rgba(6,182,212,0.4)':isCloseTri?'2px solid rgba(167,139,250,0.4)':isCloseMes?'2px solid rgba(34,197,94,0.3)':'1px solid rgba(255,255,255,0.05)';
 
         var posTxt = faltou?'<span style="color:#f59e0b;font-size:10px;">faltou</span>'
@@ -16572,6 +16607,7 @@ window.addEventListener('load', function(){
           +tdPos(koGanhoWK)+tdNeg(koPagWK)
           +tdPos(premMesWK)
           +(mostrarTri?tdPos(premTri):'')
+          +(mostrarAno?tdPos(premAno):'')
           +tdVal(saldo,true)
           +'</tr>';
       });
@@ -16587,10 +16623,11 @@ window.addEventListener('load', function(){
         +tdPos(totKoGanho,true)+tdNeg(totKoPag,true)
         +tdPos(totPremMes,true)
         +(mostrarTri?tdPos(totPremTri,true):'')
+        +(mostrarAno?tdPos(totPremAno,true):'')
         +tdVal(totSaldo,true)
         +'</tr>';
 
-      var nCols = 14 + (mostrarTri?1:0) + (temDespesa?1:0);
+      var nCols = 14 + (mostrarTri?1:0) + (mostrarAno?1:0) + (temDespesa?1:0);
 
       
       html += '<tr style="background:'+(saldoFinanceiro>=0?'rgba(34,197,94,0.09)':'rgba(239,68,68,0.09)')
@@ -16748,6 +16785,15 @@ window.addEventListener('load', function(){
           if(pt && pt.fechado) premMes += pt.premTri[nome] || 0;
         }
       });
+      // Incluir prêmio anual quando o ano fechou (pago no fechamento de dezembro)
+      var anosChecked = {};
+      rows.forEach(function(r){
+        var a = +r.ano; if(!a || anosChecked[a]) return;
+        if(mesFiltro && mesFiltro !== 'todos' && +mesFiltro !== 12) return;
+        anosChecked[a] = true;
+        var pa = premio.ano[a];
+        if(pa && pa.fechado) premMes += pa.premAno[nome] || 0;
+      });
     }
     return r2(saldoSemanas + premMes + premKO);
   };
@@ -16852,6 +16898,13 @@ window.addEventListener('load', function(){
   function getAnoPremiado(men, mesesPremiados){
     // Só mostra prêmio anual se todos os 12 meses estiverem fechados
     for(var m=1; m<=12; m++){ if(!mesesPremiados[m]) return false; }
+    if(window.PREMIO_ENGINE){
+      try{
+        var _ldgA=(typeof RAW!=='undefined'&&Array.isArray(RAW)&&RAW.length)?RAW:((window.DATA&&window.DATA.ledger)||[]);
+        var _eA=window.PREMIO_ENGINE.get(_ldgA);
+        return Object.keys(_eA.ano||{}).some(function(a){ return _eA.ano[a]&&_eA.ano[a].fechado; });
+      }catch(e){}
+    }
     return true;
   }
 
@@ -16925,6 +16978,23 @@ window.addEventListener('load', function(){
           if(r.jogador!==jog) return;
           premAno += r2(r.premio_anual);
         });
+      }
+      if(window.PREMIO_ENGINE && (mostraTri || mostraAno)){
+        try{
+          var _ldgTA=(typeof RAW!=='undefined'&&Array.isArray(RAW)&&RAW.length)?RAW:((window.DATA&&window.DATA.ledger)||[]);
+          var _engTA=window.PREMIO_ENGINE.get(_ldgTA);
+          if(mostraTri && !tri.some(function(r){return r.jogador===jog;})){
+            Object.keys(_engTA.tri||{}).forEach(function(t){
+              t=+t; var pt=_engTA.tri[t]; if(!pt||!pt.fechado) return;
+              if(mesFiltro!=='todos' ? t===trimestreDoMes : triPremiados[t]) premTri+=r2(pt.premTri[jog]||0);
+            });
+          }
+          if(mostraAno && !anual.some(function(r){return r.jogador===jog;})){
+            Object.keys(_engTA.ano||{}).forEach(function(a){
+              var pa=_engTA.ano[a]; if(pa&&pa.fechado) premAno+=r2(pa.premAno[jog]||0);
+            });
+          }
+        }catch(e){}
       }
       dados[jog] = {premMes:premMes, koGanho:koGanho, premTri:premTri, premAno:premAno};
     });
@@ -17536,7 +17606,7 @@ window.calcularBrasoesJogador = function(jogadorNome) {
   var trimestresFechados = trimestres.filter(triFechado);
   var _anoPorDezembro = mesFechado(12);
   var HOF = {'Israel':5,'Magu':2,'Marcus':1};
-  var _titulosHOF = HOF[jogadorNome] || 0;
+  var _titulosHOF = window.plazaTitulos ? window.plazaTitulos(jogadorNome) : (HOF[jogadorNome] || 0);
   var _olimpoHOF = _titulosHOF >= 1;
 
   // ── Cálculos ──
@@ -17636,7 +17706,7 @@ window.calcularBrasoesJogador = function(jogadorNome) {
   });
   // Grand Slam: ganhou semana + mês + trimestre JUNTOS (última semana do trimestre)
   var grandSlam=false;
-  var FIM_MESES_GS=[0,4,8,12,17,21,25,30,34,39,43,47,52];
+  var FIM_MESES_GS=[0,4,8,12,17,21,25,30,34,39,43,47,50];
   if(_engR) trimestres.forEach(function(t){
     var triData=_engR.tri[t]; if(!triData||!triData.fechado) return;
     // Último mês do trimestre e sua última WK
@@ -17894,7 +17964,7 @@ window.abrirPerfil = function(jogadorNome){
     
     
     var HOF_TITULOS_ANUAIS = {'Israel':5,'Magu':2,'Marcus':1};
-    var _titulosAnuaisHOF = HOF_TITULOS_ANUAIS[jogadorNome] || 0;
+    var _titulosAnuaisHOF = window.plazaTitulos ? window.plazaTitulos(jogadorNome) : (HOF_TITULOS_ANUAIS[jogadorNome] || 0);
     
     var _olimpoHOF = _titulosAnuaisHOF >= 1;
     
@@ -18097,7 +18167,7 @@ window.abrirPerfil = function(jogadorNome){
     
     // Grand Slam: ganhou semana + mês + trimestre na última WK do trimestre
     var grandSlam = false;
-    var _FIM_GS=[0,4,8,12,17,21,25,30,34,39,43,47,52];
+    var _FIM_GS=[0,4,8,12,17,21,25,30,34,39,43,47,50];
     trimestres.forEach(function(t){
       var wkFim = _FIM_GS[t*3]||0; if(!wkFim) return;
       // T fechado?
@@ -20227,7 +20297,7 @@ function buildPrevisao(){
   var wksLeftMes, wksLeftTri, wksLeftAno, labelMes, labelTri;
 
   // Mapa de fim de mês por semana (quartas-feiras exatas 2026)
-  var fimMeses = [0,4,8,12,17,21,25,30,34,39,43,47,52]; // wk que fecha cada mês (jan=4,fev=8,mar=12...)
+  var fimMeses = [0,4,8,12,17,21,25,30,34,39,43,47,50]; // wk que fecha cada mês (jan=4,fev=8,mar=12...)
   var nomesMes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
   var mesIdx = 0;
   for(var mi=0; mi<fimMeses.length-1; mi++){ if(wkNow <= fimMeses[mi+1]){ mesIdx=mi; break; } }
@@ -21509,7 +21579,7 @@ document.addEventListener('click', function(e){
 
 <script id="calculadora-js">
 (function(){
-  var TOTAL_WKS = 52;
+  var TOTAL_WKS = (window.PLAZA_FIM_ANO&&window.PLAZA_FIM_ANO[2026])||52;
 
   function renderCalc(){
     var el = document.getElementById('calc-content');
